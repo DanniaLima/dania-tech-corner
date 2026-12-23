@@ -20,6 +20,8 @@
   --muted: #9ca3af;
   --accent: #4f7cff;
   --cyan: #38bdf8;
+  --cyan-text: #38bdf8; /* ciano dos rótulos */
+  --green-text: #10b981;
   --mint: #6ee7b7; /* Ponto da marca, o mesmo do favicon DL */
   --border: rgba(160, 180, 255, 0.12);
   --header: rgba(9, 11, 16, 0.85);
@@ -42,6 +44,8 @@
   --muted: #475569;
   --accent: #2563eb;
   --cyan: #0ea5e9;
+  --cyan-text: #0274ad; /* mais escuro, para dar leitura no fundo claro */
+  --green-text: #047857;
   --mint: #059669; /* Verde mais escuro para aparecer no fundo claro */
   --border: #cbd5e1;
   --header: rgba(255, 255, 255, 0.85);
@@ -243,7 +247,8 @@ select {
 .orbit-node::before,
 .art-center::before,
 .category-card::before,
-.tool-card::before {
+.tool-card::before,
+.catalog-filter button::before {
   content: "";
   position: absolute;
   inset: -1px;
@@ -268,6 +273,8 @@ select {
 .category-card:hover::before,
 .category-card:focus-visible::before,
 .tool-card:hover::before,
+.tool-card:focus-visible::before,
+.catalog-filter button[aria-pressed="true"]::before,
 .tool-card:active::before,
 .category-card.is-centered::before,
 .tool-card.is-centered::before {
@@ -310,7 +317,7 @@ select {
 }
 .eyebrow,
 .section-kicker {
-  color: var(--cyan);
+  color: var(--cyan-text);
   font-family: "Courier New", monospace;
   letter-spacing: 2px;
   font-size: 10px;
@@ -438,7 +445,7 @@ select {
   border: 2px solid var(--background);
   border-radius: 50%;
   background: var(--surface-raised);
-  color: var(--cyan);
+  color: var(--cyan-text);
   font-size: 9px;
   font-style: normal;
   font-weight: 800;
@@ -776,6 +783,47 @@ select {
   height: 6px;
 }
 
+/* FILTRO DO CATÁLOGO */
+.catalog-filter {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.catalog-filter button,
+.empty-state button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--card-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.catalog-filter button:hover,
+.catalog-filter button[aria-pressed="true"],
+.empty-state button {
+  color: var(--foreground);
+}
+.catalog-filter button span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.catalog-filter button:focus-visible,
+.empty-state button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 /* CARDS DE FERRAMENTAS */
 .tool-grid {
   display: grid;
@@ -796,11 +844,32 @@ select {
     transform 0.4s,
     box-shadow 0.4s;
 }
-.tool-card:hover {
+.tool-card:hover,
+.tool-card:focus-visible {
   transform: translateY(-8px);
   box-shadow: var(--card-lift);
 }
-.tool-card:hover .tool-mark {
+.tool-card:focus-visible {
+  outline: 2px solid transparent; /* aparece no modo de alto contraste */
+}
+.tool-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: -8px 0 20px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+.tool-link svg {
+  transition: transform 0.3s;
+}
+.tool-card:hover .tool-link svg,
+.tool-card:focus-visible .tool-link svg {
+  transform: translate(2px, -2px);
+}
+.tool-card:hover .tool-mark,
+.tool-card:focus-visible .tool-mark {
   transform: scale(1.1);
 }
 .tool-card-top {
@@ -866,6 +935,36 @@ select {
 .tool-mark.netlify {
   color: #6dd6ce;
   background: rgba(65, 183, 174, 0.15);
+}
+/* No claro, a mesma cor de cada ferramenta, só que mais escura */
+:root[data-theme="light"] .tool-mark {
+  &.spring {
+    color: #2e7547;
+  }
+  &.bolt {
+    color: #985f00;
+  }
+  &.lovable {
+    color: #cf0f3e;
+  }
+  &.supabase {
+    color: #20794a;
+  }
+  &.canva {
+    color: #0e6bb2;
+  }
+  &.wordpress {
+    color: #4b6b84;
+  }
+  &.froggy {
+    color: #387827;
+  }
+  &.runway {
+    color: #794abd;
+  }
+  &.netlify {
+    color: #29736e;
+  }
 }
 .tool-type {
   color: var(--muted);
@@ -945,7 +1044,7 @@ select {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #10b981;
+  color: var(--green-text);
 }
 .empty-state {
   min-height: 150px;
@@ -1089,8 +1188,87 @@ select {
     min-height: 600px;
   }
 }
-/* Abaixo disto o menu não cabe numa linha: vira o botão de menu */
+/* TABLET E CELULAR */
 @media (max-width: 1100px) {
+  .main-nav {
+    gap: 24px;
+  }
+  .main-nav a {
+    padding: 14px 0;
+  }
+  .main-nav a::after {
+    bottom: 8px;
+  }
+
+  /* Área de toque perto de 44px, sem aumentar o desenho */
+  .theme-switch button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(32px, 10vw, 44px);
+    height: 34px;
+  }
+  .theme-switch button::after {
+    content: "";
+    position: absolute;
+    inset: -5px 0;
+  }
+  .brand,
+  .text-link,
+  .footer-links a,
+  .footer-bottom a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .hero-search button {
+    width: 44px;
+    height: 44px;
+  }
+  .catalog-filter button,
+  .empty-state button {
+    min-height: 44px;
+  }
+  .hero-search input {
+    height: 100%;
+    font-size: 16px; /* menos que isto, o iPhone dá zoom ao tocar */
+    text-overflow: ellipsis;
+  }
+  .scroll-cue {
+    bottom: 6px;
+    min-height: 44px;
+  }
+  .manifesto-link {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -12px -12px 0 0;
+  }
+
+  /* Textos pequenos demais para ler no toque */
+  .eyebrow,
+  .section-kicker {
+    font-size: 11px;
+    letter-spacing: 1.3px;
+  }
+  .catalog-footnote,
+  .footer-links a,
+  .footer-main > p,
+  .footer-bottom {
+    font-size: 13px;
+  }
+  .hero-note,
+  .catalog-count {
+    font-size: 12px;
+  }
+  .manifesto p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+/* Abaixo disto o menu não cabe numa linha: vira o botão de menu */
+@media (max-width: 1020px) {
   .mobile-menu-button {
     display: grid;
     place-items: center;
@@ -1146,69 +1324,6 @@ select {
   }
   .nav-cta {
     display: none;
-  }
-
-  /* Área de toque perto de 44px, sem aumentar o desenho */
-  .theme-switch button {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: clamp(32px, 10vw, 44px);
-    height: 34px;
-  }
-  .theme-switch button::after {
-    content: "";
-    position: absolute;
-    inset: -5px 0;
-  }
-  .brand,
-  .text-link,
-  .footer-links a,
-  .footer-bottom a {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-  }
-  .hero-search button {
-    width: 44px;
-    height: 44px;
-  }
-  .hero-search input {
-    height: 100%;
-    font-size: 16px; /* menos que isto, o iPhone dá zoom ao tocar */
-    text-overflow: ellipsis;
-  }
-  .scroll-cue {
-    bottom: 6px;
-    min-height: 44px;
-  }
-  .manifesto-link {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    margin: -12px -12px 0 0;
-  }
-
-  /* Textos pequenos demais para ler no toque */
-  .eyebrow,
-  .section-kicker {
-    font-size: 11px;
-    letter-spacing: 1.3px;
-  }
-  .catalog-footnote,
-  .footer-links a,
-  .footer-main > p,
-  .footer-bottom {
-    font-size: 13px;
-  }
-  .hero-note,
-  .catalog-count {
-    font-size: 12px;
-  }
-  .manifesto p {
-    font-size: 15px;
-    line-height: 1.7;
   }
 }
 @media (max-width: 850px) {
@@ -1336,6 +1451,18 @@ select {
   }
   .catalog-count {
     padding-bottom: 0;
+  }
+  /* Uma fileira só, que rola de lado até a borda da tela */
+  .catalog-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: -6px -21px 18px;
+    padding: 6px 21px;
+    scrollbar-width: none;
+  }
+  .empty-state {
+    padding: 28px 20px;
+    text-align: center;
   }
   .catalog-footnote {
     flex-direction: column;

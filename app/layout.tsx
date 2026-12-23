@@ -49,13 +49,23 @@ export const viewport: Viewport = {
   ],
 };
 
+// Aplica o tema salvo antes de a página aparecer, para não piscar
+const themeScript = `try {
+  var t = localStorage.getItem("dtc-theme");
+  var light = t === "light" || (t === "system" && !matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = light ? "light" : "dark";
+} catch (e) {}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === "production" && <Analytics />}

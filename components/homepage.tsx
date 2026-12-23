@@ -7,32 +7,20 @@ import {
   ArrowUpRight,
   Atom,
   Braces,
-  BriefcaseBusiness,
   Check,
   Code2,
   Command,
-  Cpu,
   Layers3,
-  Leaf,
-  Menu,
-  Moon,
   Palette,
   Search,
   Sparkles,
-  Sun,
   WandSparkles,
   X,
 } from "lucide-react";
 import { MatrixBackground } from "./MatrixBackground"; // Importando o efeito
-
-type Theme = "light" | "dark" | "system";
-
-const sections = [
-  { id: "home", label: "Início" },
-  { id: "categories", label: "Categorias" },
-  { id: "discoveries", label: "Descobertas" },
-  { id: "about", label: "Sobre" },
-];
+import { SiteFooter } from "./site-footer";
+import { SiteHeader } from "./site-header";
+import { useTheme } from "./use-theme";
 
 const categories = [
   {
@@ -73,9 +61,12 @@ const categories = [
   },
 ];
 
+// url: a ficha da ferramenta, quando existir em conteudo/ferramentas
+// (ex.: "/tools/vercel"), ou o site oficial.
 const tools = [
   {
     name: "IntelliJ IDEA",
+    url: "https://www.jetbrains.com/idea/",
     type: "IDE",
     category: "Developer Lab",
     color: "intellij",
@@ -86,6 +77,7 @@ const tools = [
   },
   {
     name: "Spring Boot",
+    url: "https://spring.io/projects/spring-boot",
     type: "Framework",
     category: "Developer Lab",
     color: "spring",
@@ -95,6 +87,7 @@ const tools = [
   },
   {
     name: "Bolt.new",
+    url: "https://bolt.new/",
     type: "AI builder",
     category: "AI Universe",
     color: "bolt",
@@ -105,6 +98,7 @@ const tools = [
   },
   {
     name: "Lovable",
+    url: "https://lovable.dev/",
     type: "AI builder",
     category: "AI Universe",
     color: "lovable",
@@ -114,6 +108,7 @@ const tools = [
   },
   {
     name: "Midjourney",
+    url: "https://www.midjourney.com/",
     type: "Imagem",
     category: "Creative Studio",
     color: "midjourney",
@@ -124,6 +119,7 @@ const tools = [
   },
   {
     name: "Vercel",
+    url: "/tools/vercel",
     type: "Plataforma",
     category: "Web & Infrastructure",
     color: "vercel",
@@ -133,6 +129,7 @@ const tools = [
   },
   {
     name: "Supabase",
+    url: "https://supabase.com/",
     type: "Backend",
     category: "Web & Infrastructure",
     color: "supabase",
@@ -142,6 +139,7 @@ const tools = [
   },
   {
     name: "Canva",
+    url: "https://www.canva.com/",
     type: "Design",
     category: "Creative Studio",
     color: "canva",
@@ -151,6 +149,7 @@ const tools = [
   },
   {
     name: "WordPress",
+    url: "https://br.wordpress.org/",
     type: "Publicação web",
     category: "WordPress Hub",
     color: "wordpress",
@@ -160,6 +159,7 @@ const tools = [
   },
   {
     name: "Flexbox Froggy",
+    url: "https://flexboxfroggy.com/#pt-br",
     type: "Aprendizado",
     category: "Learn & Play",
     color: "froggy",
@@ -169,6 +169,7 @@ const tools = [
   },
   {
     name: "Runway",
+    url: "https://runway.com/",
     type: "Vídeo",
     category: "Creative Studio",
     color: "runway",
@@ -178,6 +179,7 @@ const tools = [
   },
   {
     name: "Netlify",
+    url: "https://www.netlify.com/",
     type: "Plataforma",
     category: "Web & Infrastructure",
     color: "netlify",
@@ -187,8 +189,12 @@ const tools = [
   },
 ];
 
+function toolsIn(name: string) {
+  return tools.filter((tool) => tool.category === name).length;
+}
+
 function categoryCount(name: string) {
-  const total = tools.filter((tool) => tool.category === name).length;
+  const total = toolsIn(name);
   return `${total.toString().padStart(2, "0")} ${total === 1 ? "ferramenta" : "ferramentas"}`;
 }
 
@@ -295,81 +301,6 @@ function Reveal({
   );
 }
 
-function ThemeControl({
-  theme,
-  setTheme,
-}: {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-}) {
-  return (
-    <div
-      className="theme-switch flex items-center bg-foreground/5 rounded-full p-1 border border-border"
-      aria-label="Selecionar tema"
-    >
-      <button
-        onClick={() => setTheme("light")}
-        className={`p-1.5 rounded-full transition-all duration-300 ${theme === "light" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-        aria-label="Tema Claro"
-        aria-pressed={theme === "light"}
-        title="Claro"
-      >
-        <Sun size={15} />
-      </button>
-      <button
-        onClick={() => setTheme("system")}
-        className={`p-1.5 rounded-full transition-all duration-300 ${theme === "system" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-        aria-label="Tema do Sistema"
-        aria-pressed={theme === "system"}
-        title="Sistema"
-      >
-        <Cpu size={15} />
-      </button>
-      <button
-        onClick={() => setTheme("dark")}
-        className={`p-1.5 rounded-full transition-all duration-300 ${theme === "dark" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-        aria-label="Tema Escuro"
-        aria-pressed={theme === "dark"}
-        title="Escuro"
-      >
-        <Moon size={15} />
-      </button>
-    </div>
-  );
-}
-
-// Diz qual seção está na tela, para o menu marcar o item certo
-function useActiveSection() {
-  const [active, setActive] = useState(sections[0].id);
-
-  useEffect(() => {
-    const update = () => {
-      const page = document.documentElement;
-      const atEnd =
-        window.scrollY + window.innerHeight >= page.scrollHeight - 2;
-      const current = atEnd
-        ? sections[sections.length - 1]
-        : sections.findLast(({ id }) => {
-            const top = document
-              .getElementById(id)
-              ?.getBoundingClientRect().top;
-            return top !== undefined && top <= window.innerHeight * 0.4;
-          });
-      setActive(current?.id ?? sections[0].id);
-    };
-
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  return active;
-}
-
 // No toque não existe passar o mouse: o contorno acende no cartão que
 // está no meio da tela. No computador, nada muda.
 function useCenteredCard(cards: unknown) {
@@ -403,14 +334,28 @@ function useCenteredCard(cards: unknown) {
 }
 
 function ToolCard({ tool }: { tool: (typeof tools)[number] }) {
+  const external = tool.url.startsWith("http");
+
   return (
-    <article className="tool-card">
+    <a
+      className="tool-card h-full"
+      href={tool.url}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+    >
       <div className="tool-card-top">
-        <div className={`tool-mark ${tool.color}`}>{tool.mark}</div>
+        <div className={`tool-mark ${tool.color}`} aria-hidden="true">
+          {tool.mark}
+        </div>
         <span className="tool-type">{tool.type}</span>
       </div>
       <h3>{tool.name}</h3>
       <p>{tool.description}</p>
+      <span className="tool-link">
+        {external ? "Site oficial" : "Ver ficha"}
+        {external && <span className="sr-only"> (abre em nova aba)</span>}
+        {external ? <ArrowUpRight size={15} /> : <ArrowRight size={15} />}
+      </span>
       <div className="tool-card-bottom">
         <span className="tool-category">{tool.category}</span>
         <span
@@ -420,131 +365,100 @@ function ToolCard({ tool }: { tool: (typeof tools)[number] }) {
           {tool.status}
         </span>
       </div>
-    </article>
+    </a>
+  );
+}
+
+function CatalogFilter({
+  category,
+  setCategory,
+  query,
+  clearQuery,
+}: {
+  category: string | null;
+  setCategory: (category: string | null) => void;
+  query: string;
+  clearQuery: () => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  // No celular a fileira rola de lado: traz a categoria escolhida para a vista
+  useEffect(() => {
+    const row = ref.current;
+    const chosen = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (row && chosen)
+      row.scrollTo({
+        left: chosen.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2,
+        behavior: "smooth",
+      });
+  }, [category]);
+
+  const options = [
+    { label: "Todas", value: null, total: tools.length },
+    ...categories.map(({ name }) => ({
+      label: name,
+      value: name,
+      total: toolsIn(name),
+    })),
+  ];
+
+  return (
+    <div
+      ref={ref}
+      className="catalog-filter"
+      role="group"
+      aria-label="Filtrar ferramentas por categoria"
+    >
+      {query && (
+        <button
+          type="button"
+          onClick={clearQuery}
+          aria-label={`Limpar busca por ${query}`}
+        >
+          “{query}” <X size={14} />
+        </button>
+      )}
+      {options.map(({ label, value, total }) => (
+        <button
+          key={label}
+          type="button"
+          aria-pressed={category === value}
+          onClick={() => setCategory(value)}
+        >
+          {label} <span>{total}</span>
+        </button>
+      ))}
+    </div>
   );
 }
 
 export function HomePage() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useTheme();
   const [query, setQuery] = useState("");
-  const [menuOpen, setMenuOpen] = useState(false);
-  const activeSection = useActiveSection();
+  const [category, setCategory] = useState<string | null>(null);
 
-  useEffect(() => {
-    const saved = window.localStorage.getItem("dtc-theme") as Theme | null;
-    if (saved === "light" || saved === "dark" || saved === "system")
-      setTheme(saved);
-  }, []);
-
-  useEffect(() => {
-    window.localStorage.setItem("dtc-theme", theme);
-    const dark =
-      theme === "dark" ||
-      (theme === "system" &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches);
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-  }, [theme]);
-
-  const results = useMemo(
+  const found = useMemo(
     () =>
       tools.filter((tool) =>
         `${tool.name} ${tool.type} ${tool.category} ${tool.description}`
           .toLowerCase()
-          .includes(query.toLowerCase()),
+          .includes(query.trim().toLowerCase()),
       ),
     [query],
   );
+  const results = useMemo(
+    () => found.filter((tool) => !category || tool.category === category),
+    [found, category],
+  );
+  const showAll = () => {
+    setQuery("");
+    setCategory(null);
+  };
   useCenteredCard(results);
 
   return (
     <main>
-      <header
-        className="site-header"
-        onKeyDown={(event) => {
-          if (event.key === "Escape") setMenuOpen(false);
-        }}
-      >
-        <div className="nav-shell">
-          <a
-            href="#home"
-            className="brand group flex items-center gap-3"
-            aria-label="Dannia Tech Corner — início"
-          >
-            <div className="scale-[1.3] origin-left transition-transform group-hover:scale-[1.35] mr-1">
-              <span className="brand-symbol">
-                <span />
-                <span />
-                <span />
-                <span />
-              </span>
-            </div>
-            <div className="flex flex-col justify-center">
-              <span className="text-[18px] font-extrabold text-foreground leading-none tracking-tight">
-                Dannia<span className="brand-dot">.</span>
-              </span>
-              <span className="text-[10px] font-bold leading-none uppercase tracking-widest mt-1">
-                <span className="text-[#4f7cff]">Tech</span>{" "}
-                <span className="text-foreground/60">Corner</span>
-              </span>
-            </div>
-          </a>
-
-          <button
-            className="mobile-menu-button"
-            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            {menuOpen ? <X size={19} /> : <Menu size={19} />}
-          </button>
-
-          <nav
-            className={menuOpen ? "main-nav open" : "main-nav"}
-            aria-label="Navegação principal"
-          >
-            {sections.map(({ id, label }) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                onClick={() => setMenuOpen(false)}
-                className={id === activeSection ? "nav-active" : undefined}
-                aria-current={id === activeSection ? "location" : undefined}
-              >
-                {label}
-              </a>
-            ))}
-            <a
-              href="https://dannialima.netlify.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
-              className="flex items-center gap-1.5 text-[#38bdf8] hover:text-[#38bdf8]/80 transition-colors"
-            >
-              <BriefcaseBusiness size={14} />
-              Portfólio
-              <ArrowUpRight size={12} className="opacity-70" />
-            </a>
-            <a
-              href="https://dania-landing-page.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
-              className="flex items-center gap-1.5 text-[#38bdf8] hover:text-[#38bdf8]/80 transition-colors"
-            >
-              <Leaf size={14} />
-              Benessere
-              <ArrowUpRight size={12} className="opacity-70" />
-            </a>
-          </nav>
-
-          <div className="nav-actions">
-            <ThemeControl theme={theme} setTheme={setTheme} />
-            <a className="nav-cta" href="#discoveries">
-              Explorar ferramentas <ArrowUpRight size={14} />
-            </a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader theme={theme} setTheme={setTheme} />
 
       <section className="hero relative" id="home">
         {/* O EFEITO MATRIX ENTRA AQUI */}
@@ -653,11 +567,7 @@ export function HomePage() {
               <h2>Um universo de possibilidades.</h2>
               <p>Encontre seu próximo ponto de partida.</p>
             </div>
-            <a
-              className="text-link"
-              href="#discoveries"
-              onClick={() => setQuery("")}
-            >
+            <a className="text-link" href="#discoveries" onClick={showAll}>
               Ver todas as ferramentas <ArrowRight size={15} />
             </a>
           </div>
@@ -668,7 +578,10 @@ export function HomePage() {
               <a
                 className="category-card h-full block"
                 href="#discoveries"
-                onClick={() => setQuery("")}
+                onClick={() => {
+                  setQuery("");
+                  setCategory(name);
+                }}
               >
                 <div className={`category-icon ${tone}`}>
                   <Icon size={19} strokeWidth={1.7} />
@@ -692,12 +605,17 @@ export function HomePage() {
             <div>
               <span className="section-kicker">CURIOSIDADE EM AÇÃO</span>
               <h2>
-                {query ? "Resultados da busca." : "Descobertas recentes."}
-              </h2>
-              <p>
                 {query
-                  ? `${results.length} ${results.length === 1 ? "ferramenta encontrada" : "ferramentas encontradas"} para “${query}”`
-                  : "Ferramentas e tecnologias no nosso radar."}
+                  ? "Resultados da busca."
+                  : category
+                    ? `${category}.`
+                    : "Descobertas recentes."}
+              </h2>
+              <p aria-live="polite">
+                {query
+                  ? `${results.length} ${results.length === 1 ? "ferramenta encontrada" : "ferramentas encontradas"} para “${query}”${category ? ` em ${category}` : ""}`
+                  : (categories.find(({ name }) => name === category)?.detail ??
+                    "Ferramentas e tecnologias no nosso radar.")}
               </p>
             </div>
             <span className="catalog-count">
@@ -706,6 +624,13 @@ export function HomePage() {
             </span>
           </div>
         </Reveal>
+
+        <CatalogFilter
+          category={category}
+          setCategory={setCategory}
+          query={query}
+          clearQuery={() => setQuery("")}
+        />
 
         {results.length > 0 ? (
           <div className="tool-grid">
@@ -718,7 +643,25 @@ export function HomePage() {
         ) : (
           <div className="empty-state">
             <Search size={22} />
-            <p>Nenhuma ferramenta encontrada. Tente outro termo.</p>
+            {category && found.length > 0 ? (
+              <>
+                <p>
+                  Nada em {category}, mas há {found.length}{" "}
+                  {found.length === 1 ? "resultado" : "resultados"} em outras
+                  categorias.
+                </p>
+                <button type="button" onClick={() => setCategory(null)}>
+                  Buscar em todas
+                </button>
+              </>
+            ) : (
+              <>
+                <p>Nenhuma ferramenta encontrada. Tente outro termo.</p>
+                <button type="button" onClick={showAll}>
+                  Ver todas as ferramentas
+                </button>
+              </>
+            )}
           </div>
         )}
         <Reveal>
@@ -763,64 +706,7 @@ export function HomePage() {
         </Reveal>
       </section>
 
-      <footer className="site-footer">
-        <div className="footer-main">
-          <a
-            href="#home"
-            className="brand group flex items-center gap-3"
-            aria-label="Dannia Tech Corner — início"
-          >
-            <div className="scale-[1.3] origin-left transition-transform group-hover:scale-[1.35] mr-1">
-              <span className="brand-symbol">
-                <span />
-                <span />
-                <span />
-                <span />
-              </span>
-            </div>
-            <div className="flex flex-col justify-center">
-              <span className="text-[18px] font-extrabold text-foreground leading-none tracking-tight">
-                Dannia<span className="brand-dot">.</span>
-              </span>
-              <span className="text-[10px] font-bold leading-none uppercase tracking-widest mt-1">
-                <span className="text-[#4f7cff]">Tech</span>{" "}
-                <span className="text-foreground/60">Corner</span>
-              </span>
-            </div>
-          </a>
-          <p>Explore. Learn. Build.</p>
-          <div className="footer-links">
-            <a href="#categories">Categorias</a>
-            <a href="#discoveries">Descobertas</a>
-            <a href="#about">Sobre o projeto</a>
-            <a
-              href="https://dannialima.netlify.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 text-[#38bdf8] hover:text-[#38bdf8]/80"
-            >
-              Portfólio <ArrowUpRight size={12} />
-            </a>
-            <a
-              href="https://dania-landing-page.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 text-[#38bdf8] hover:text-[#38bdf8]/80"
-            >
-              Benessere <ArrowUpRight size={12} />
-            </a>
-          </div>
-        </div>
-        <div className="footer-bottom">
-          <span>© 2026 Dannia Tech Corner</span>
-          <span>
-            Desenvolvido por{" "}
-            <strong className="text-foreground">Dannia Lima</strong> com
-            curiosidade <span className="footer-heart">✳</span>
-          </span>
-          <a href="#home">Voltar ao topo ↑</a>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
