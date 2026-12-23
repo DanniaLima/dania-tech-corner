@@ -213,6 +213,7 @@ select {
   color: var(--foreground);
 }
 .nav-cta {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -224,13 +225,47 @@ select {
   transition: all 0.2s;
   background: var(--surface);
 }
-.nav-cta:hover {
-  border-color: var(--accent);
-  background: var(--hero-glow);
+.nav-cta:hover,
+.nav-cta:focus-visible {
   transform: translateY(-1px);
+}
+.nav-cta:focus-visible {
+  outline: 2px solid transparent; /* aparece no modo de alto contraste */
 }
 .mobile-menu-button {
   display: none;
+}
+
+/* CONTORNO EM DEGRADÊ: do azul ao verde-menta, onde a pessoa interage */
+.nav-cta::before,
+.hero-search::before,
+.orbit-node::before,
+.category-card::before,
+.tool-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 2px solid transparent;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--accent) 25%, var(--mint) 85%)
+    border-box;
+  mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.nav-cta:hover::before,
+.nav-cta:focus-visible::before,
+.hero-search:hover::before,
+.hero-search:focus-within::before,
+.orbit-node:hover::before,
+.category-card:hover::before,
+.category-card:focus-visible::before,
+.tool-card:hover::before {
+  opacity: 1;
 }
 
 /* HERO */
@@ -316,6 +351,7 @@ select {
   font-weight: 500;
 }
 .hero-search {
+  position: relative;
   width: min(460px, 100%);
   height: 56px;
   padding: 0 8px 0 15px;
@@ -330,10 +366,7 @@ select {
   transition: all 0.3s;
 }
 .hero-search:focus-within {
-  border-color: var(--accent);
-  box-shadow:
-    0 0 0 4px var(--hero-glow),
-    var(--card-shadow-hover);
+  box-shadow: var(--card-lift);
   transform: translateY(-2px);
 }
 .hero-search input {
@@ -626,30 +659,6 @@ select {
 }
 .category-card:focus-visible {
   outline: 2px solid transparent; /* aparece no modo de alto contraste */
-}
-
-/* Contorno em degradê, do azul ao verde-menta, desenhado sobre a borda */
-.category-card::before,
-.tool-card::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border: 2px solid transparent;
-  border-radius: 16px;
-  background: linear-gradient(135deg, var(--accent) 25%, var(--mint) 85%)
-    border-box;
-  mask:
-    linear-gradient(#000 0 0) padding-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
-}
-.category-card:hover::before,
-.category-card:focus-visible::before,
-.tool-card:hover::before {
-  opacity: 1;
 }
 
 .category-icon {
@@ -948,11 +957,26 @@ select {
 /* MANIFESTO E FOOTER */
 .manifesto {
   padding: 80px 0;
-  border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   background: var(--surface);
   position: relative;
   box-shadow: inset 0 4px 6px -4px rgba(0, 0, 0, 0.02);
+}
+/* Linha de cima no mesmo degradê, esmaecendo nas pontas */
+.manifesto::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent) 30%,
+    var(--mint) 70%,
+    transparent
+  );
 }
 .manifesto-inner {
   width: min(900px, calc(100% - 80px));
@@ -1026,6 +1050,9 @@ select {
   gap: 24px;
   margin-left: auto;
 }
+.footer-links a {
+  white-space: nowrap;
+}
 .footer-links a,
 .footer-bottom {
   color: var(--muted);
@@ -1056,52 +1083,8 @@ select {
     min-height: 600px;
   }
 }
-@media (max-width: 850px) {
-  .nav-shell {
-    width: calc(100% - 40px);
-    gap: 16px;
-  }
-  .main-nav {
-    gap: 16px;
-  }
-  .nav-actions {
-    gap: 10px;
-  }
-  .nav-cta {
-    padding: 9px;
-  }
-  .hero-inner,
-  .section {
-    width: calc(100% - 48px);
-  }
-  .hero-inner {
-    grid-template-columns: 1.1fr 0.9fr;
-  }
-  .hero h1 {
-    font-size: 52px;
-  }
-  .hero-art {
-    width: 340px;
-  }
-  .art-center {
-    width: 110px;
-    height: 110px;
-  }
-  .category-grid,
-  .tool-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .site-footer {
-    width: calc(100% - 48px);
-  }
-}
-@media (max-width: 620px) {
-  .nav-shell {
-    height: 64px;
-  }
-  .brand-name {
-    font-size: 14px;
-  }
+/* Abaixo disto o menu não cabe numa linha: vira o botão de menu */
+@media (max-width: 1100px) {
   .mobile-menu-button {
     display: grid;
     place-items: center;
@@ -1116,7 +1099,7 @@ select {
   .main-nav {
     position: absolute;
     display: none;
-    top: 63px;
+    top: 71px;
     left: 0;
     right: 0;
     height: auto;
@@ -1147,6 +1130,51 @@ select {
   }
   .nav-cta {
     display: none;
+  }
+}
+@media (max-width: 850px) {
+  .nav-shell {
+    width: calc(100% - 40px);
+    gap: 16px;
+  }
+  .hero-inner,
+  .section {
+    width: calc(100% - 48px);
+  }
+  .hero-inner {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+  .hero h1 {
+    font-size: 52px;
+  }
+  .hero-art {
+    width: 340px;
+  }
+  .art-center {
+    width: 110px;
+    height: 110px;
+  }
+  .category-grid,
+  .tool-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .site-footer {
+    width: calc(100% - 48px);
+  }
+  .footer-main {
+    padding: 24px 0;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 620px) {
+  .nav-shell {
+    height: 64px;
+  }
+  .brand-name {
+    font-size: 14px;
+  }
+  .main-nav {
+    top: 63px;
   }
   .theme-control select {
     width: 65px;
@@ -1256,6 +1284,7 @@ select {
   }
   .footer-links {
     width: 100%;
+    flex-wrap: wrap;
     margin: 8px 0 0;
     gap: 18px;
   }
