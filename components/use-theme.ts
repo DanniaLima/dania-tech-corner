@@ -15,11 +15,16 @@ export function useTheme() {
   useEffect(() => {
     if (!saved) return;
     window.localStorage.setItem("dtc-theme", saved);
-    const dark =
-      saved === "dark" ||
-      (saved === "system" &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches);
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    const escuroNoAparelho = window.matchMedia("(prefers-color-scheme: dark)");
+    const aplicar = () => {
+      const dark =
+        saved === "dark" || (saved === "system" && escuroNoAparelho.matches);
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    };
+    aplicar();
+    // Em "Sistema", acompanha o aparelho mesmo com a página aberta
+    escuroNoAparelho.addEventListener("change", aplicar);
+    return () => escuroNoAparelho.removeEventListener("change", aplicar);
   }, [saved]);
 
   return [saved ?? "dark", setSaved] as const;

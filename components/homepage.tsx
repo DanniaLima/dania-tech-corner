@@ -8,6 +8,7 @@ import {
   Atom,
   Braces,
   Check,
+  ChevronDown,
   Code2,
   Command,
   Layers3,
@@ -19,7 +20,9 @@ import {
 } from "lucide-react";
 import { MatrixBackground } from "./MatrixBackground"; // Importando o efeito
 import { SiteFooter } from "./site-footer";
+import { Logo } from "./logo";
 import { SiteHeader } from "./site-header";
+import { useLista } from "./use-lista";
 import { useTheme } from "./use-theme";
 
 const categories = [
@@ -63,9 +66,61 @@ const categories = [
 
 // url: a ficha da ferramenta, quando existir em conteudo/ferramentas
 // (ex.: "/tools/vercel"), ou o site oficial.
+// busca: palavras que não aparecem no cartão, mas que alguém digitaria.
+// Só o que a ferramenta faz de verdade.
 const tools = [
   {
+    name: "Vercel",
+    busca:
+      "deploy publicar publicação publish hospedar hospedagem hosting colocar no ar site html github nextjs react frontend domínio grátis",
+    url: "/tools/vercel",
+    type: "Plataforma",
+    category: "Web & Infrastructure",
+    color: "vercel",
+    mark: "▲",
+    status: "Em uso",
+    description: "Plataforma para criar, publicar e escalar aplicações web.",
+  },
+  {
+    name: "Supabase",
+    busca:
+      "banco de dados database sql postgresql postgres tabela login autenticação auth backend api grátis",
+    url: "/tools/supabase",
+    type: "Backend",
+    category: "Web & Infrastructure",
+    color: "supabase",
+    mark: "S",
+    status: "Em uso",
+    description: "Plataforma de desenvolvimento com banco de dados Postgres.",
+  },
+  {
+    name: "WordPress",
+    busca:
+      "blog criar site plugin plugins tema temas elementor cms sem código no code loja página",
+    url: "/tools/wordpress",
+    type: "Publicação web",
+    category: "WordPress Hub",
+    color: "wordpress",
+    mark: "W",
+    status: "Testado",
+    description: "Plataforma de publicação para sites e experiências digitais.",
+  },
+  {
+    name: "Netlify",
+    busca:
+      "deploy publicar publicação publish hospedar hospedagem hosting colocar no ar site html github formulário form contato react frontend domínio grátis",
+    url: "/tools/netlify",
+    type: "Plataforma",
+    category: "Web & Infrastructure",
+    color: "netlify",
+    mark: "N",
+    status: "Em uso",
+    description: "Plataforma para construir e publicar experiências web.",
+  },
+  {
     name: "IntelliJ IDEA",
+    busca:
+      "java kotlin backend programar programação código code editor escrever código desenvolvimento",
     url: "https://www.jetbrains.com/idea/",
     type: "IDE",
     category: "Developer Lab",
@@ -77,6 +132,7 @@ const tools = [
   },
   {
     name: "Spring Boot",
+    busca: "java backend api servidor server programar programação código code",
     url: "https://spring.io/projects/spring-boot",
     type: "Framework",
     category: "Developer Lab",
@@ -87,6 +143,8 @@ const tools = [
   },
   {
     name: "Bolt.new",
+    busca:
+      "inteligência artificial sem código no code criar site criar app aplicativo prompt gerar código",
     url: "https://bolt.new/",
     type: "AI builder",
     category: "AI Universe",
@@ -98,6 +156,8 @@ const tools = [
   },
   {
     name: "Lovable",
+    busca:
+      "inteligência artificial sem código no code criar site criar app aplicativo prompt gerar código",
     url: "https://lovable.dev/",
     type: "AI builder",
     category: "AI Universe",
@@ -108,6 +168,8 @@ const tools = [
   },
   {
     name: "Midjourney",
+    busca:
+      "imagem imagens image gerar imagem desenho ilustração arte foto criar imagem prompt",
     url: "https://www.midjourney.com/",
     type: "Imagem",
     category: "Creative Studio",
@@ -118,27 +180,9 @@ const tools = [
       "Ferramenta de geração de imagens por inteligência artificial.",
   },
   {
-    name: "Vercel",
-    url: "/tools/vercel",
-    type: "Plataforma",
-    category: "Web & Infrastructure",
-    color: "vercel",
-    mark: "▲",
-    status: "Em uso",
-    description: "Plataforma para criar, publicar e escalar aplicações web.",
-  },
-  {
-    name: "Supabase",
-    url: "https://supabase.com/",
-    type: "Backend",
-    category: "Web & Infrastructure",
-    color: "supabase",
-    mark: "S",
-    status: "Testado",
-    description: "Plataforma de desenvolvimento com banco de dados Postgres.",
-  },
-  {
     name: "Canva",
+    busca:
+      "imagem imagens image logo post redes sociais instagram apresentação slides cartaz arte modelo template criar imagem",
     url: "https://www.canva.com/",
     type: "Design",
     category: "Creative Studio",
@@ -148,17 +192,9 @@ const tools = [
     description: "Plataforma de design para criar conteúdos visuais.",
   },
   {
-    name: "WordPress",
-    url: "https://br.wordpress.org/",
-    type: "Publicação web",
-    category: "WordPress Hub",
-    color: "wordpress",
-    mark: "W",
-    status: "Em pesquisa",
-    description: "Plataforma de publicação para sites e experiências digitais.",
-  },
-  {
     name: "Flexbox Froggy",
+    busca:
+      "css layout alinhar jogo jogos game aprender aula exercício frontend iniciante estudar grátis",
     url: "https://flexboxfroggy.com/#pt-br",
     type: "Aprendizado",
     category: "Learn & Play",
@@ -169,6 +205,8 @@ const tools = [
   },
   {
     name: "Runway",
+    busca:
+      "vídeos vídeo editar video gerar video inteligência artificial filme animação criar video prompt",
     url: "https://runway.com/",
     type: "Vídeo",
     category: "Creative Studio",
@@ -177,17 +215,39 @@ const tools = [
     status: "Testado",
     description: "Ferramentas criativas para geração e edição de vídeo.",
   },
-  {
-    name: "Netlify",
-    url: "https://www.netlify.com/",
-    type: "Plataforma",
-    category: "Web & Infrastructure",
-    color: "netlify",
-    mark: "N",
-    status: "Em uso",
-    description: "Plataforma para construir e publicar experiências web.",
-  },
 ];
+
+// "inteligencia" encontra "inteligência"
+function semAcento(texto: string) {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+// Palavras de ligação não decidem nada: "banco de dados" = "banco" + "dados"
+const ligacao = new Set(
+  "a o as os e de da do das dos em na um uma com para por que meu minha como".split(
+    " ",
+  ),
+);
+
+/** Todas as palavras digitadas precisam aparecer, em qualquer ordem. */
+function combina(texto: string, busca: string) {
+  // Quem busca "IA" também quer ver "AI" e "inteligência artificial"
+  const onde = ` ${semAcento(texto).replace(/\bai\b|inteligencia artificial/g, "$& ia")}`;
+  const palavras = semAcento(busca)
+    .split(/[^a-z0-9.]+/)
+    .filter(Boolean);
+  const uteis = palavras.filter((palavra) => !ligacao.has(palavra));
+  return (uteis.length > 0 ? uteis : palavras).every((palavra) =>
+    // Palavra curta, como "IA" ou "git", só vale no começo de outra
+    onde.includes(palavra.length < 4 ? ` ${palavra}` : palavra),
+  );
+}
+
+// O que sugerir quando a busca não encontra nada
+const sugestoes = ["deploy", "banco de dados", "imagem", "sem código"];
 
 function toolsIn(name: string) {
   return tools.filter((tool) => tool.category === name).length;
@@ -209,6 +269,11 @@ function Typewriter() {
   const pause = 1000;
 
   useEffect(() => {
+    // Quem pede menos movimento já vê o título pronto
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCurrentText(fullText);
+      return;
+    }
     let timeout: NodeJS.Timeout;
 
     const handleType = () => {
@@ -291,7 +356,7 @@ function Reveal({
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ease-out ${
+      className={`transition-all duration-700 ease-out focus-within:translate-y-0 focus-within:opacity-100 focus-within:delay-0! focus-within:duration-150 ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
       }`}
       style={{ transitionDelay: `${delay}ms` }}
@@ -344,9 +409,7 @@ function ToolCard({ tool }: { tool: (typeof tools)[number] }) {
       rel={external ? "noopener noreferrer" : undefined}
     >
       <div className="tool-card-top">
-        <div className={`tool-mark ${tool.color}`} aria-hidden="true">
-          {tool.mark}
-        </div>
+        <Logo cor={tool.color} marca={tool.mark} />
         <span className="tool-type">{tool.type}</span>
       </div>
       <h3>{tool.name}</h3>
@@ -369,42 +432,141 @@ function ToolCard({ tool }: { tool: (typeof tools)[number] }) {
   );
 }
 
+type Opcao = { label: string; value: string | null; total: number };
+
+// No celular, os botões de categoria viram um só, que abre a lista
+function CategoryMenu({
+  options,
+  category,
+  setCategory,
+}: {
+  options: Opcao[];
+  category: string | null;
+  setCategory: (category: string | null) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const { box, button, fechar, andarNaLista } = useLista(open, setOpen);
+  const atual = options.find(({ value }) => value === category) ?? options[0];
+
+  return (
+    <div className="category-menu" ref={box}>
+      <button
+        ref={button}
+        id="menu-categorias"
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        Categoria: {atual.label} <span>{atual.total}</span>
+        <ChevronDown size={17} />
+      </button>
+      {open && (
+        <div
+          className="theme-list"
+          role="menu"
+          aria-label="Categoria"
+          onKeyDown={andarNaLista}
+        >
+          {options.map(({ label, value, total }) => (
+            <button
+              key={label}
+              type="button"
+              role="menuitemradio"
+              aria-checked={value === category}
+              tabIndex={-1}
+              onClick={() => {
+                setCategory(value);
+                fechar();
+              }}
+            >
+              {label} <span>{total}</span>
+              {value === category && (
+                <Check size={15} className="theme-check" />
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Guarda busca, categoria e "Ver todas" no endereço (?busca=...). Assim, quem
+ * abre uma ficha e volta encontra a lista como deixou.
+ */
+function useListaNoEndereco(
+  {
+    query,
+    category,
+    todas,
+  }: { query: string; category: string | null; todas: boolean },
+  {
+    setQuery,
+    setCategory,
+    setTodas,
+  }: {
+    setQuery: (query: string) => void;
+    setCategory: (category: string | null) => void;
+    setTodas: (todas: boolean) => void;
+  },
+) {
+  const [lido, setLido] = useState(false);
+
+  useEffect(() => {
+    const guardado = new URLSearchParams(window.location.search);
+    const nome = guardado.get("categoria");
+    setQuery(guardado.get("busca") ?? "");
+    setCategory(categories.some(({ name }) => name === nome) ? nome : null);
+    setTodas(guardado.has("todas"));
+    setLido(true);
+  }, [setQuery, setCategory, setTodas]);
+
+  useEffect(() => {
+    if (!lido) return;
+    // Espera a pessoa parar de digitar
+    const espera = setTimeout(() => {
+      const url = new URL(window.location.href);
+      const guardar = (nome: string, valor: string | null) =>
+        valor
+          ? url.searchParams.set(nome, valor)
+          : url.searchParams.delete(nome);
+      guardar("busca", query);
+      guardar("categoria", category);
+      guardar("todas", todas ? "1" : null);
+      if (url.href !== window.location.href)
+        window.history.replaceState(null, "", url);
+    }, 150);
+    return () => clearTimeout(espera);
+  }, [lido, query, category, todas]);
+}
+
 function CatalogFilter({
   category,
   setCategory,
+  found,
   query,
   clearQuery,
 }: {
   category: string | null;
   setCategory: (category: string | null) => void;
+  found: typeof tools;
   query: string;
   clearQuery: () => void;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  // No celular a fileira rola de lado: traz a categoria escolhida para a vista
-  useEffect(() => {
-    const row = ref.current;
-    const chosen = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (row && chosen)
-      row.scrollTo({
-        left: chosen.offsetLeft - (row.clientWidth - chosen.offsetWidth) / 2,
-        behavior: "smooth",
-      });
-  }, [category]);
-
+  // Com busca, cada número conta só o que a busca encontrou
   const options = [
-    { label: "Todas", value: null, total: tools.length },
+    { label: "Todas", value: null, total: found.length },
     ...categories.map(({ name }) => ({
       label: name,
       value: name,
-      total: toolsIn(name),
+      total: found.filter((tool) => tool.category === name).length,
     })),
   ];
 
   return (
     <div
-      ref={ref}
       className="catalog-filter"
       role="group"
       aria-label="Filtrar ferramentas por categoria"
@@ -412,16 +574,24 @@ function CatalogFilter({
       {query && (
         <button
           type="button"
+          className="busca-atual"
           onClick={clearQuery}
           aria-label={`Limpar busca por ${query}`}
         >
-          “{query}” <X size={14} />
+          <b>“{query}”</b> <X size={14} />
         </button>
       )}
+      <CategoryMenu
+        options={options}
+        category={category}
+        setCategory={setCategory}
+      />
       {options.map(({ label, value, total }) => (
         <button
           key={label}
+          id={value ? undefined : "filtro-todas"}
           type="button"
+          className="categoria"
           aria-pressed={category === value}
           onClick={() => setCategory(value)}
         >
@@ -434,15 +604,19 @@ function CatalogFilter({
 
 export function HomePage() {
   const [theme, setTheme] = useTheme();
-  const [query, setQuery] = useState("");
+  const [texto, setQuery] = useState("");
+  const query = texto.trim(); // só espaços não é busca
   const [category, setCategory] = useState<string | null>(null);
+  const [todas, setTodas] = useState(false);
+  const grade = useRef<HTMLDivElement>(null);
 
   const found = useMemo(
     () =>
       tools.filter((tool) =>
-        `${tool.name} ${tool.type} ${tool.category} ${tool.description}`
-          .toLowerCase()
-          .includes(query.trim().toLowerCase()),
+        combina(
+          `${tool.name} ${tool.type} ${tool.category} ${tool.description} ${tool.busca}`,
+          query,
+        ),
       ),
     [query],
   );
@@ -450,10 +624,23 @@ export function HomePage() {
     () => found.filter((tool) => !category || tool.category === category),
     [found, category],
   );
+  useListaNoEndereco(
+    { query, category, todas },
+    { setQuery, setCategory, setTodas },
+  );
+  // Só a lista completa é encurtada, e só no celular (globals.css)
+  const encurtar = !todas && !query && !category;
   const showAll = () => {
+    setTodas(true);
     setQuery("");
     setCategory(null);
   };
+  // O botão clicado some da tela: o foco passa para o filtro. Dos dois,
+  // só um está visível, e o escondido não recebe foco.
+  const focarTodas = () =>
+    ["filtro-todas", "menu-categorias"].forEach((id) =>
+      document.getElementById(id)?.focus(),
+    );
   useCenteredCard(results);
 
   return (
@@ -493,8 +680,13 @@ export function HomePage() {
             >
               <Search size={18} aria-hidden="true" />
               <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                value={texto}
+                onChange={(event) => {
+                  const novo = event.target.value;
+                  setQuery(novo);
+                  // Busca nova procura em todas as categorias
+                  if (novo.trim() && novo.trim() !== query) setCategory(null);
+                }}
                 placeholder="Busque ferramentas, ideias, tecnologias..."
                 aria-label="Buscar no catálogo de ferramentas"
               />
@@ -514,6 +706,7 @@ export function HomePage() {
           </div>
           <div
             className="hero-art"
+            role="img"
             aria-label="Ilustração abstrata de um laboratório digital"
           >
             <div className="orbit orbit-one" />
@@ -628,12 +821,19 @@ export function HomePage() {
         <CatalogFilter
           category={category}
           setCategory={setCategory}
+          found={found}
           query={query}
-          clearQuery={() => setQuery("")}
+          clearQuery={() => {
+            setQuery("");
+            focarTodas();
+          }}
         />
 
         {results.length > 0 ? (
-          <div className="tool-grid">
+          <div
+            ref={grade}
+            className={encurtar ? "tool-grid so-algumas" : "tool-grid"}
+          >
             {results.map((tool, index) => (
               <Reveal key={tool.name} delay={(index % 3) * 100}>
                 <ToolCard tool={tool} />
@@ -650,19 +850,66 @@ export function HomePage() {
                   {found.length === 1 ? "resultado" : "resultados"} em outras
                   categorias.
                 </p>
-                <button type="button" onClick={() => setCategory(null)}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCategory(null);
+                    focarTodas();
+                  }}
+                >
                   Buscar em todas
                 </button>
               </>
             ) : (
               <>
-                <p>Nenhuma ferramenta encontrada. Tente outro termo.</p>
-                <button type="button" onClick={showAll}>
+                <p>
+                  Ainda não tenho nenhuma ferramenta para “{query}”. Experimente
+                  uma destas buscas:
+                </p>
+                <div className="sugestoes">
+                  {sugestoes.map((sugestao) => (
+                    <button
+                      key={sugestao}
+                      type="button"
+                      onClick={() => {
+                        setQuery(sugestao);
+                        setCategory(null);
+                        focarTodas();
+                      }}
+                    >
+                      {sugestao}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    showAll();
+                    focarTodas();
+                  }}
+                >
                   Ver todas as ferramentas
                 </button>
               </>
             )}
           </div>
+        )}
+        {encurtar && (
+          <button
+            type="button"
+            className="ver-todas"
+            onClick={() => {
+              setTodas(true);
+              // O foco segue para a primeira que apareceu
+              requestAnimationFrame(() =>
+                grade.current
+                  ?.querySelectorAll<HTMLElement>(".tool-card")[6]
+                  ?.focus({ preventScroll: true }),
+              );
+            }}
+          >
+            Ver todas as {tools.length} <ArrowDown size={15} />
+          </button>
         )}
         <Reveal>
           <div className="catalog-footnote">

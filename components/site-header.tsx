@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   BriefcaseBusiness,
-  Cpu,
+  Check,
   Menu,
+  Monitor,
   Moon,
   Sun,
   X,
 } from "lucide-react";
 import { Brand } from "./brand";
+import { useLista } from "./use-lista";
 import type { Theme } from "./use-theme";
 
 const sections = [
@@ -20,45 +22,73 @@ const sections = [
   { id: "about", label: "Sobre" },
 ];
 
+const temas = [
+  { id: "light", label: "Claro", Icon: Sun },
+  { id: "dark", label: "Escuro", Icon: Moon },
+  { id: "system", label: "Sistema", Icon: Monitor },
+] as const;
+
+// Só um dos dois fica aberto por vez
+type Aberto = "menu" | "tema" | null;
+
+// Um botão só, com o ícone do tema atual. Ele abre a lista com as três opções.
 function ThemeControl({
   theme,
   setTheme,
+  open,
+  setAberto,
 }: {
   theme: Theme;
   setTheme: (theme: Theme) => void;
+  open: boolean;
+  setAberto: (aberto: Aberto) => void;
 }) {
+  const setOpen = useCallback(
+    (abrir: boolean) => setAberto(abrir ? "tema" : null),
+    [setAberto],
+  );
+  const { box, button, fechar, andarNaLista } = useLista(open, setOpen);
+  const atual = temas.find(({ id }) => id === theme) ?? temas[1];
+
   return (
-    <div
-      className="theme-switch flex items-center bg-foreground/5 rounded-full p-1 border border-border"
-      aria-label="Selecionar tema"
-    >
+    <div className="theme-menu" ref={box}>
       <button
-        onClick={() => setTheme("light")}
-        className={`p-1.5 rounded-full transition-all duration-300 ${theme === "light" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-        aria-label="Tema Claro"
-        aria-pressed={theme === "light"}
-        title="Claro"
+        ref={button}
+        type="button"
+        className="header-button"
+        aria-label={`Tema: ${atual.label}`}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
       >
-        <Sun size={15} />
+        <atual.Icon size={18} />
       </button>
-      <button
-        onClick={() => setTheme("system")}
-        className={`p-1.5 rounded-full transition-all duration-300 ${theme === "system" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-        aria-label="Tema do Sistema"
-        aria-pressed={theme === "system"}
-        title="Sistema"
-      >
-        <Cpu size={15} />
-      </button>
-      <button
-        onClick={() => setTheme("dark")}
-        className={`p-1.5 rounded-full transition-all duration-300 ${theme === "dark" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-        aria-label="Tema Escuro"
-        aria-pressed={theme === "dark"}
-        title="Escuro"
-      >
-        <Moon size={15} />
-      </button>
+      {open && (
+        <div
+          className="theme-list"
+          role="menu"
+          aria-label="Tema"
+          onKeyDown={andarNaLista}
+        >
+          {temas.map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              type="button"
+              role="menuitemradio"
+              aria-checked={id === theme}
+              tabIndex={-1}
+              onClick={() => {
+                setTheme(id);
+                fechar();
+              }}
+            >
+              <Icon size={16} />
+              {label}
+              {id === theme && <Check size={15} className="theme-check" />}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -107,24 +137,51 @@ export function SiteHeader({
   /** Fora da página inicial, os links do menu voltam para ela. */
   home?: boolean;
 }) {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [aberto, setAberto] = useState<Aberto>(null);
+  const menuOpen = aberto === "menu";
   const activeSection = useActiveSection(home);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+
+  // Tocar fora ou sair com o Tab fecha o menu, como já acontece na lista de tema
+  useEffect(() => {
+    if (!menuOpen) return;
+    const fecharFora = (event: Event) => {
+      if (!header.current?.contains(event.target as Node)) setAberto(null);
+    };
+    document.addEventListener("pointerdown", fecharFora);
+    document.addEventListener("focusin", fecharFora);
+    return () => {
+      document.removeEventListener("pointerdown", fecharFora);
+      document.removeEventListener("focusin", fecharFora);
+    };
+  }, [menuOpen]);
 
   return (
     <header
+      ref={header}
       className="site-header"
       onKeyDown={(event) => {
-        if (event.key === "Escape") setMenuOpen(false);
+        if (event.key !== "Escape") return;
+        if (menuOpen) menuButton.current?.focus();
+        setAberto(null);
+      }}
+      onBlur={({ currentTarget, relatedTarget }) => {
+        // Com Tab, o foco saiu do cabeçalho: o menu não pode cobrir a página
+        if (relatedTarget && !currentTarget.contains(relatedTarget))
+          setAberto(null);
       }}
     >
       <div className="nav-shell">
         <Brand home={home} />
 
         <button
-          className="mobile-menu-button"
+          ref={menuButton}
+          type="button"
+          className="header-button mobile-menu-button"
           aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
           aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setAberto(menuOpen ? null : "menu")}
         >
           {menuOpen ? <X size={19} /> : <Menu size={19} />}
         </button>
@@ -137,7 +194,7 @@ export function SiteHeader({
             <a
               key={id}
               href={home ? `#${id}` : `/#${id}`}
-              onClick={() => setMenuOpen(false)}
+              onClick={() => setAberto(null)}
               className={id === activeSection ? "nav-active" : undefined}
               aria-current={
                 home && id === activeSection ? "location" : undefined
@@ -150,7 +207,7 @@ export function SiteHeader({
             href="https://dannialima.netlify.app/"
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => setMenuOpen(false)}
+            onClick={() => setAberto(null)}
             className="flex items-center gap-1.5 text-[#38bdf8] hover:text-[#38bdf8]/80 transition-colors"
           >
             <BriefcaseBusiness size={14} />
@@ -160,7 +217,12 @@ export function SiteHeader({
         </nav>
 
         <div className="nav-actions">
-          <ThemeControl theme={theme} setTheme={setTheme} />
+          <ThemeControl
+            theme={theme}
+            setTheme={setTheme}
+            open={aberto === "tema"}
+            setAberto={setAberto}
+          />
           <a className="nav-cta" href={home ? "#discoveries" : "/#discoveries"}>
             Explorar ferramentas <ArrowUpRight size={14} />
           </a>

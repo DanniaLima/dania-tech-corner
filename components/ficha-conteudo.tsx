@@ -6,7 +6,15 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { projetos } from "@/conteudo/projetos";
-import type { Ficha, Opiniao, ProjetoNaFicha, Texto } from "@/conteudo/tipos";
+import type {
+  Ficha,
+  Imagem,
+  Opiniao,
+  ProjetoNaFicha,
+  Texto,
+  Visual,
+} from "@/conteudo/tipos";
+import { Logo } from "./logo";
 
 function externo(url: string) {
   return url.startsWith("http")
@@ -36,6 +44,114 @@ function Etiqueta({ de }: { de: Opiniao }) {
   return de.aConfirmar ? <span className="confirmar">a confirmar</span> : null;
 }
 
+/** Uma tela em moldura discreta de janela. */
+function Janela({
+  imagem,
+  endereco,
+  legenda,
+  capa,
+}: {
+  imagem: Imagem;
+  endereco?: string;
+  legenda?: string;
+  /** Na abertura: carrega logo e ocupa a coluna da direita. */
+  capa?: boolean;
+}) {
+  return (
+    <figure
+      className={`janela ${capa ? "ficha-capa" : ""}`}
+      style={{ maxWidth: capa ? undefined : imagem.largura }} // sem esticar
+    >
+      <div className="janela-moldura">
+        <div className="janela-barra" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          {endereco && <em>{endereco}</em>}
+        </div>
+        <picture>
+          {imagem.srcCelular && (
+            <source media="(max-width: 560px)" srcSet={imagem.srcCelular} />
+          )}
+          <img
+            src={imagem.src}
+            alt={imagem.alt}
+            width={imagem.largura}
+            height={imagem.altura}
+            loading={capa ? "eager" : "lazy"}
+            fetchPriority={capa ? "high" : undefined}
+          />
+        </picture>
+      </div>
+      {legenda && <figcaption>{legenda}</figcaption>}
+    </figure>
+  );
+}
+
+function VisualDaDescoberta({ visual }: { visual: Visual }) {
+  if (visual.tipo === "codigo")
+    return (
+      <figure className="janela">
+        <div className="janela-moldura">
+          <div className="janela-barra">
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+            <em>{visual.arquivo}</em>
+          </div>
+          {/* tabIndex: no celular o código rola de lado, também pelo teclado */}
+          <pre tabIndex={0} role="region" aria-label={visual.arquivo}>
+            <code>{visual.codigo}</code>
+          </pre>
+        </div>
+      </figure>
+    );
+  if (visual.tipo === "caminho")
+    return (
+      <ol className="caminho">
+        {visual.partes.map(({ titulo, texto }, i) => (
+          <li key={i}>
+            <strong>{titulo}</strong>
+            <span>{texto}</span>
+          </li>
+        ))}
+      </ol>
+    );
+  return (
+    <div className="telas">
+      {visual.telas.map((tela) => (
+        <Janela key={tela.src} imagem={tela} legenda={tela.legenda} />
+      ))}
+    </div>
+  );
+}
+
+function Descobertas({
+  itens,
+}: {
+  itens: NonNullable<ProjetoNaFicha["descobertas"]>;
+}) {
+  return (
+    <div className="descobertas">
+      <h2 className="ficha-h2 descobertas-titulo">O que descobri</h2>
+      {itens.map((d) => (
+        <article
+          key={d.titulo}
+          className={d.visual ? "descoberta com-visual" : "descoberta"}
+        >
+          <div>
+            <h3>{d.titulo}</h3>
+            <p>
+              <Corrido texto={d.texto} />
+            </p>
+          </div>
+          {d.visual && <VisualDaDescoberta visual={d.visual} />}
+        </article>
+      ))}
+    </div>
+  );
+}
+
 function CartaoProjeto({
   item,
   largo,
@@ -48,16 +164,19 @@ function CartaoProjeto({
   const classes = ["tool-card lab-projeto"];
   if (largo) classes.push("lab-largo");
   if (!travei && !aprendi) classes.push("lab-sem-licoes");
+  if (!projeto.imagem) classes.push("lab-sem-imagem");
   return (
     <article className={classes.join(" ")}>
-      <img
-        src={projeto.imagem}
-        width={1200}
-        height={540}
-        loading="lazy"
-        alt={projeto.alt}
-        style={{ objectPosition: projeto.foco }}
-      />
+      {projeto.imagem && (
+        <img
+          src={projeto.imagem}
+          width={1200}
+          height={540}
+          loading="lazy"
+          alt={projeto.alt ?? ""}
+          style={{ objectPosition: projeto.foco }}
+        />
+      )}
       <div className="lab-texto">
         <h3>{projeto.nome}</h3>
         <span className="lab-feito">
@@ -66,23 +185,25 @@ function CartaoProjeto({
         <p>
           <Corrido texto={item.texto} />
         </p>
-        <div className="lab-links">
-          {projeto.links.map(({ texto, url }) => (
-            <a
-              key={url}
-              href={url}
-              aria-label={`${texto}: ${projeto.nome}`}
-              {...externo(url)}
-            >
-              {texto}{" "}
-              {url.startsWith("http") ? (
-                <ArrowUpRight size={14} />
-              ) : (
-                <ArrowRight size={14} />
-              )}
-            </a>
-          ))}
-        </div>
+        {projeto.links.length > 0 && (
+          <div className="lab-links">
+            {projeto.links.map(({ texto, url }) => (
+              <a
+                key={url}
+                href={url}
+                aria-label={`${texto}: ${projeto.nome}`}
+                {...externo(url)}
+              >
+                {texto}{" "}
+                {url.startsWith("http") ? (
+                  <ArrowUpRight size={14} />
+                ) : (
+                  <ArrowRight size={14} />
+                )}
+              </a>
+            ))}
+          </div>
+        )}
       </div>
       {(travei || aprendi) && (
         <div className="lab-licoes">
@@ -112,10 +233,84 @@ function CartaoProjeto({
   );
 }
 
+function Tela({ imagem }: { imagem: Imagem }) {
+  return (
+    <picture className="tela">
+      {imagem.srcCelular && (
+        <source media="(max-width: 560px)" srcSet={imagem.srcCelular} />
+      )}
+      <img
+        src={imagem.src}
+        width={imagem.largura}
+        height={imagem.altura}
+        loading="lazy"
+        alt={imagem.alt}
+        style={{ maxWidth: imagem.largura }} // nunca maior que o arquivo
+      />
+    </picture>
+  );
+}
+
+function Passos({
+  passos,
+  guiado,
+}: {
+  passos: Ficha["passos"];
+  guiado?: boolean;
+}) {
+  return (
+    <section className={`ficha-passos ${guiado ? "passos-guiados" : ""}`}>
+      <span className="section-kicker">PASSO A PASSO</span>
+      <h2 className="ficha-h2">{passos.titulo}</h2>
+      <ol>
+        {passos.itens.map((passo) => (
+          <li key={passo.titulo}>
+            <div>
+              <h3>{passo.titulo}</h3>
+              <p>
+                <Corrido texto={passo.texto} />
+              </p>
+              {passo.aparece && (
+                <p className="passo-nota">
+                  <strong>O que deve aparecer:</strong>{" "}
+                  <Corrido texto={passo.aparece} />
+                </p>
+              )}
+              {passo.erroComum && (
+                <p className="passo-nota passo-erro">
+                  <strong>Erro comum:</strong>{" "}
+                  <Corrido texto={passo.erroComum} />
+                </p>
+              )}
+            </div>
+            {(passo.imagem || passo.codigo) && (
+              <figure>
+                {passo.imagem && <Tela imagem={passo.imagem} />}
+                {passo.codigo && (
+                  <pre
+                    tabIndex={0}
+                    role="region"
+                    aria-label={`Código: ${passo.titulo}`}
+                  >
+                    <code>{passo.codigo}</code>
+                  </pre>
+                )}
+                {passo.legenda && <figcaption>{passo.legenda}</figcaption>}
+              </figure>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 export function FichaConteudo({ ficha }: { ficha: Ficha }) {
-  const { comparacao, laboratorio, passos } = ficha;
+  const { comparacao, laboratorio, materiais, oQueE, palavras, passos, pecas } =
+    ficha;
+  const guiado = passos.itens.some((p) => p.aparece || p.imagem || p.codigo);
   const simples = laboratorio.projetos.filter(
-    (p) => !p.travei && !p.aprendi,
+    (p) => !p.travei && !p.aprendi && !p.descobertas,
   ).length;
   return (
     <>
@@ -125,13 +320,8 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
           <a className="ficha-voltar" href="/#discoveries">
             <ArrowLeft size={15} /> Todas as ferramentas
           </a>
-          <div className="ficha-topo">
-            <div
-              className={`tool-mark ${ficha.cor} ficha-mark`}
-              aria-hidden="true"
-            >
-              {ficha.marca}
-            </div>
+          <div className={`ficha-topo ${ficha.capa ? "com-capa" : ""}`}>
+            <Logo cor={ficha.cor} marca={ficha.marca} className="ficha-mark" />
             <div className="ficha-titulo">
               <span className="section-kicker">
                 {ficha.categoria.toUpperCase()}
@@ -141,7 +331,7 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
             </div>
             <div className="ficha-acoes">
               <span
-                className={`status ${ficha.status === "Em uso" ? "status-active" : ""}`}
+                className={`status ${ficha.status === "Em uso" ? "status-active" : ficha.status === "Testado" ? "status-tested" : "status-research"}`}
               >
                 <span />
                 {ficha.status}
@@ -154,11 +344,47 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
                 Site oficial <ArrowUpRight size={15} />
               </a>
             </div>
+            {ficha.capa && <Janela {...ficha.capa} capa />}
           </div>
         </div>
       </section>
 
       <div className="ficha-wrap ficha-corpo">
+        {oQueE && (
+          <section className="ficha-bloco o-que-e">
+            <span className="section-kicker">EM RESUMO</span>
+            <h2 className="ficha-h2">O que é, em uma frase</h2>
+            <p className="o-que-e-frase">
+              <Corrido texto={oQueE.frase} />
+            </p>
+            <p className="bloco-intro">
+              <Corrido texto={oQueE.comparacao} />
+            </p>
+            <div className="quando">
+              <div>
+                <h3>Use quando</h3>
+                <ul>
+                  {oQueE.usar.map((t, i) => (
+                    <li key={i}>
+                      <Corrido texto={t} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3>Melhor não usar quando</h3>
+                <ul>
+                  {oQueE.naoUsar.map((t, i) => (
+                    <li key={i}>
+                      <Corrido texto={t} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        )}
+
         <section className="ficha-veredito">
           <h2>
             Meu veredito <Etiqueta de={ficha.veredito} />
@@ -176,14 +402,66 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
               <CartaoProjeto
                 key={item.projeto}
                 item={item}
-                largo={Boolean(item.travei || item.aprendi) || simples === 1}
+                largo={
+                  Boolean(item.travei || item.aprendi || item.descobertas) ||
+                  simples === 1
+                }
               />
             ))}
           </div>
+          {laboratorio.projetos.map(
+            ({ projeto, descobertas }) =>
+              descobertas && <Descobertas key={projeto} itens={descobertas} />,
+          )}
         </section>
+
+        {palavras && (
+          <section className="ficha-bloco">
+            <span className="section-kicker">VOCABULÁRIO</span>
+            <h2 className="ficha-h2">Palavras que você vai encontrar</h2>
+            <dl className="palavras">
+              {palavras.map(({ termo, texto }) => (
+                <div key={termo}>
+                  <dt>{termo}</dt>
+                  <dd>
+                    <Corrido texto={texto} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        {pecas && (
+          <section className="ficha-bloco">
+            <h2 className="ficha-h2">{pecas.titulo}</h2>
+            <p className="bloco-intro">
+              <Corrido texto={pecas.introducao} />
+            </p>
+            <div className={pecas.imagem ? "pecas pecas-com-tela" : "pecas"}>
+              {pecas.imagem && <Tela imagem={pecas.imagem} />}
+              <dl>
+                {pecas.itens.map((peca) => (
+                  <div key={peca.titulo}>
+                    <dt>
+                      {peca.titulo}
+                      {peca.euUso && <span className="eu-uso">Eu uso</span>}
+                    </dt>
+                    <dd>
+                      <Corrido texto={peca.texto} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        )}
+
+        {guiado && <Passos passos={passos} guiado />}
 
         {comparacao && (
           <section className="ficha-compara">
+            <span className="section-kicker">LADO A LADO</span>
             <h2 className="ficha-h2">{comparacao.titulo}</h2>
             <p className="compara-intro">
               <Corrido texto={comparacao.introducao.texto} />{" "}
@@ -231,20 +509,24 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
           </section>
         </div>
 
-        <section className="ficha-passos">
-          <span className="section-kicker">PASSO A PASSO</span>
-          <h2 className="ficha-h2">{passos.titulo}</h2>
-          <ol>
-            {passos.itens.map((passo) => (
-              <li key={passo.titulo}>
-                <h3>{passo.titulo}</h3>
-                <p>
-                  <Corrido texto={passo.texto} />
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
+        {!guiado && <Passos passos={passos} />}
+
+        {materiais && (
+          <section className="ficha-bloco">
+            <span className="section-kicker">PARA IR ALÉM</span>
+            <h2 className="ficha-h2">Para continuar</h2>
+            <ul className="materiais">
+              {materiais.map(({ texto, url, nota }) => (
+                <li key={url}>
+                  <a href={url} {...externo(url)}>
+                    {texto} <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                  <p>{nota}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <p className="ficha-data">{ficha.rodape}</p>
       </div>
     </>

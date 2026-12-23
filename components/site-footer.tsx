@@ -40,6 +40,10 @@ export function SiteFooter({ home = true }: { home?: boolean }) {
         </span>
         <a href="#">Voltar ao topo ↑</a>
       </div>
+      <p className="footer-marcas">
+        Site pessoal e independente. Nomes e logos das ferramentas pertencem aos
+        seus donos.
+      </p>
     </footer>
   );
 }

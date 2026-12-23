@@ -146,13 +146,23 @@ export function MatrixBackground({
       }
     };
 
-    const interval = setInterval(draw, 60); // Um pouco mais lento
+    // Quem pede menos movimento no sistema vê os números parados
+    const parado = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const desenharParado = () => {
+      drops.fill(1);
+      for (let i = 0; i < 40; i++) draw();
+    };
+    if (parado) desenharParado();
+    const interval = parado ? undefined : setInterval(draw, 60); // Um pouco mais lento
 
     const stopWatching = watchSize(canvas, () => {
       width = canvas.width = parent?.clientWidth || window.innerWidth;
       height = canvas.height = parent?.clientHeight || window.innerHeight;
       // Ao girar o celular, cria as colunas que faltam
       while (drops.length < Math.floor(width / fontSize)) drops.push(1);
+      if (parado) desenharParado();
     });
 
     return () => {

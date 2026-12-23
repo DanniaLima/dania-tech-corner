@@ -46,4 +46,35 @@ export const projetos: Record<string, Projeto> = {
     ],
     links: [{ texto: "Ver a página", url: "https://dannia-bio.vercel.app/" }],
   },
+  portfolio: {
+    nome: "Meu portfólio",
+    imagem: "/fichas/portfolio.webp",
+    alt: "Início do portfólio da Dannia, com o nome, os botões e a foto dela.",
+    foco: "52% top",
+    ferramentas: [
+      { nome: "React" },
+      { nome: "Vite" },
+      { nome: "Netlify", ficha: "netlify" },
+    ],
+    links: [{ texto: "Ver o site", url: "https://dannialima.netlify.app/" }],
+  },
+  "prototipo-wordpress": {
+    nome: "Um protótipo de site",
+    ferramentas: [
+      { nome: "WordPress", ficha: "wordpress" },
+      { nome: "Elementor" },
+      { nome: "Hello Elementor" },
+      { nome: "Zola" },
+    ],
+    links: [],
+  },
+  "projeto-privado": {
+    nome: "Um projeto ainda privado",
+    ferramentas: [
+      { nome: "Java" },
+      { nome: "Spring Boot" },
+      { nome: "Supabase", ficha: "supabase" },
+    ],
+    links: [],
+  },
 };
