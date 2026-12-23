@@ -1583,13 +1583,39 @@ select {
     height: 40px;
     border-radius: 10px;
   }
+  /* Rodapé: menos vazio, com as mesmas linhas */
+  .footer-main {
+    justify-content: space-between;
+    gap: 8px 18px;
+    padding: 20px 0 12px;
+  }
+  .footer-links {
+    margin: 0;
+  }
   .footer-bottom {
     gap: 8px;
     flex-wrap: wrap;
-    padding: 16px 0;
+    padding: 8px 0 0;
   }
   .footer-bottom span:nth-child(2) {
     display: none;
+  }
+  .footer-marcas {
+    padding: 4px 0 24px;
+    text-wrap: balance;
+  }
+}
+/* Links do rodapé em três colunas: as páginas daqui em cima, os outros sites embaixo */
+@media (max-width: 519px) {
+  .footer-links {
+    gap: 0 6px;
+  }
+  .footer-links a {
+    flex: 0 0 calc((100% - 12px) / 3);
+    min-width: max-content; /* com letra ampliada, passa para a linha de baixo */
+  }
+  .footer-links a:nth-child(3) {
+    justify-content: flex-end;
   }
 }
 /* Aqui o círculo fica pequeno: os ícones encolhem junto */
