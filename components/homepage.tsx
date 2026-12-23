@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Atom,
   Braces,
+  BriefcaseBusiness,
   Check,
   Code2,
   Command,
@@ -424,7 +424,7 @@ export function HomePage() {
     <main>
       <header className="site-header">
         <div className="nav-shell">
-          <Link
+          <a
             href="#home"
             className="brand group flex items-center gap-3"
             aria-label="Dannia Tech Corner — início"
@@ -446,7 +446,7 @@ export function HomePage() {
                 <span className="text-foreground/60">Corner</span>
               </span>
             </div>
-          </Link>
+          </a>
 
           <button
             className="mobile-menu-button"
@@ -472,6 +472,17 @@ export function HomePage() {
                 {label}
               </a>
             ))}
+            <a
+              href="https://dannialima.netlify.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-1.5 text-[#38bdf8] hover:text-[#38bdf8]/80 transition-colors"
+            >
+              <BriefcaseBusiness size={14} />
+              Portfólio
+              <ArrowUpRight size={12} className="opacity-70" />
+            </a>
             <a
               href="https://dania-landing-page.vercel.app/"
               target="_blank"
@@ -586,7 +597,7 @@ export function HomePage() {
         </div>
         <a
           href="#categories"
-          className="scroll-cue animate-in fade-in duration-1000 delay-700"
+          className="scroll-cue z-10 animate-in fade-in duration-1000 delay-700"
         >
           <span>DESCUBRA</span>
           <ArrowDown size={13} />
@@ -601,7 +612,11 @@ export function HomePage() {
               <h2>Um universo de possibilidades.</h2>
               <p>Encontre seu próximo ponto de partida.</p>
             </div>
-            <a className="text-link" href="#discoveries">
+            <a
+              className="text-link"
+              href="#discoveries"
+              onClick={() => setQuery("")}
+            >
               Ver todas as ferramentas <ArrowRight size={15} />
             </a>
           </div>
@@ -610,7 +625,11 @@ export function HomePage() {
           {categories.map(
             ({ name, detail, icon: Icon, tone }, index) => (
               <Reveal key={name} delay={index * 100}>
-                <a className="category-card h-full block" href="#discoveries">
+                <a
+                  className="category-card h-full block"
+                  href="#discoveries"
+                  onClick={() => setQuery("")}
+                >
                   <div className={`category-icon ${tone}`}>
                     <Icon size={19} strokeWidth={1.7} />
                   </div>
@@ -707,7 +726,7 @@ export function HomePage() {
 
       <footer className="site-footer">
         <div className="footer-main">
-          <Link
+          <a
             href="#home"
             className="brand group flex items-center gap-3"
             aria-label="Dannia Tech Corner — início"
@@ -729,12 +748,20 @@ export function HomePage() {
                 <span className="text-foreground/60">Corner</span>
               </span>
             </div>
-          </Link>
+          </a>
           <p>Explore. Learn. Build.</p>
           <div className="footer-links">
             <a href="#categories">Categorias</a>
             <a href="#discoveries">Descobertas</a>
             <a href="#about">Sobre o projeto</a>
+            <a
+              href="https://dannialima.netlify.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 text-[#38bdf8] hover:text-[#38bdf8]/80"
+            >
+              Portfólio <ArrowUpRight size={12} />
+            </a>
             <a
               href="https://dania-landing-page.vercel.app/"
               target="_blank"
