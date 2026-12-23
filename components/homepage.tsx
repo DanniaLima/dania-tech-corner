@@ -399,7 +399,7 @@ export function HomePage() {
             </div>
             <div className="flex flex-col justify-center">
               <span className="text-[18px] font-extrabold text-foreground leading-none tracking-tight">
-                Dannia<span className="text-[#38bdf8]">.</span>
+                Dannia<span className="brand-dot">.</span>
               </span>
               <span className="text-[10px] font-bold leading-none uppercase tracking-widest mt-1">
                 <span className="text-[#4f7cff]">Tech</span>{" "}
@@ -687,7 +687,7 @@ export function HomePage() {
             </div>
             <div className="flex flex-col justify-center">
               <span className="text-[18px] font-extrabold text-foreground leading-none tracking-tight">
-                Dannia<span className="text-[#38bdf8]">.</span>
+                Dannia<span className="brand-dot">.</span>
               </span>
               <span className="text-[10px] font-bold leading-none uppercase tracking-widest mt-1">
                 <span className="text-[#4f7cff]">Tech</span>{" "}

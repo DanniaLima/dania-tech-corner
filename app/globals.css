@@ -19,6 +19,7 @@
   --muted: #94a3b8;
   --accent: #4f7cff;
   --cyan: #38bdf8;
+  --mint: #6ee7b7; /* Ponto da marca, o mesmo do favicon DL */
   --border: rgba(148, 163, 184, 0.14);
   --header: rgba(11, 16, 32, 0.85);
   --hero-glow: rgba(79, 124, 255, 0.15);
@@ -38,6 +39,7 @@
   --muted: #475569;
   --accent: #2563eb;
   --cyan: #0ea5e9;
+  --mint: #059669; /* Verde mais escuro para aparecer no fundo claro */
   --border: #cbd5e1;
   --header: rgba(255, 255, 255, 0.85);
   --hero-glow: rgba(37, 99, 235, 0.12);
@@ -276,6 +278,13 @@ select {
   border-radius: 50%;
   background: var(--cyan);
   box-shadow: 0 0 12px color-mix(in srgb, var(--cyan), transparent 20%);
+}
+.eyebrow-dot {
+  background: var(--mint);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--mint), transparent 20%);
+}
+.brand-dot {
+  color: var(--mint);
 }
 .hero h1 {
   margin: 0;

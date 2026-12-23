@@ -2,6 +2,77 @@
 
 import { useEffect, useRef } from "react";
 
+// Versão clara: números azuis, fracos atrás do texto e mais visíveis nas bordas
+const LIGHT_COLOR = "37, 99, 235";
+const LIGHT_STRENGTH = 0.24;
+const LIGHT_TRAIL = 14; // quantos números cada coluna deixa para trás
+const TEXT_START = "max(21px, (100% - 1100px) / 2)";
+const LIGHT_MASK = `linear-gradient(to right, black calc(${TEXT_START} - 90px), rgba(0, 0, 0, 0.3) ${TEXT_START}, rgba(0, 0, 0, 0.3) 44%, rgba(0, 0, 0, 0.75) 50%, transparent 58%)`;
+
+function startLightEffect(
+  canvas: HTMLCanvasElement,
+  ctx: CanvasRenderingContext2D,
+) {
+  const chars = "0123456789ABCDEF";
+  const fontSize = 20;
+  const randomChar = () => chars[Math.floor(Math.random() * chars.length)];
+  let rows = 0;
+  let columns: { head: number; trail: string[] }[] = [];
+
+  const draw = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.font = `${fontSize}px monospace`;
+    columns.forEach(({ head, trail }, x) => {
+      trail.forEach((char, i) => {
+        const alpha = LIGHT_STRENGTH * (1 - i / LIGHT_TRAIL);
+        ctx.fillStyle = `rgba(${LIGHT_COLOR}, ${alpha})`;
+        ctx.fillText(char, x * fontSize, (head - i) * fontSize);
+      });
+    });
+  };
+
+  const step = () => {
+    columns.forEach((column) => {
+      column.head++;
+      column.trail = [randomChar(), ...column.trail].slice(0, LIGHT_TRAIL);
+      if (column.head - LIGHT_TRAIL > rows) {
+        column.head = -Math.floor(Math.random() * rows);
+        column.trail = [];
+      }
+    });
+    draw();
+  };
+
+  const setup = () => {
+    canvas.width = canvas.parentElement?.clientWidth || window.innerWidth;
+    canvas.height = canvas.parentElement?.clientHeight || window.innerHeight;
+    rows = Math.ceil(canvas.height / fontSize);
+    columns = Array.from(
+      { length: Math.ceil(canvas.width / fontSize) },
+      () => ({
+        head:
+          Math.floor(Math.random() * (rows + LIGHT_TRAIL) * 1.6) - LIGHT_TRAIL,
+        trail: Array.from({ length: LIGHT_TRAIL }, randomChar),
+      }),
+    );
+    draw();
+  };
+
+  setup();
+  window.addEventListener("resize", setup);
+
+  // Quem pede menos movimento no sistema vê os números parados
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  const interval = reduceMotion ? undefined : setInterval(step, 90);
+
+  return () => {
+    clearInterval(interval);
+    window.removeEventListener("resize", setup);
+  };
+}
+
 export function MatrixBackground({
   theme,
 }: {
@@ -17,10 +88,12 @@ export function MatrixBackground({
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !isDark) return;
+    if (!canvas) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    if (!isDark) return startLightEffect(canvas, ctx);
 
     const parent = canvas.parentElement;
     let width = (canvas.width = parent?.clientWidth || window.innerWidth);
@@ -63,7 +136,16 @@ export function MatrixBackground({
     };
   }, [isDark]);
 
-  if (!isDark) return null;
+  if (!isDark) {
+    return (
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        style={{ maskImage: LIGHT_MASK, WebkitMaskImage: LIGHT_MASK }}
+        aria-hidden="true"
+      />
+    );
+  }
 
   return (
     <canvas
