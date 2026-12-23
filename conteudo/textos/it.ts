@@ -85,7 +85,7 @@ export const it: Textos = {
   catalogo: {
     rotulo: "CURIOSITÀ IN AZIONE",
     titulo: "Scoperte recenti.",
-    texto: "Strumenti e tecnologie sul nostro radar.",
+    texto: "Strumenti e tecnologie sul mio radar.",
     tituloBusca: "Risultati della ricerca.",
     encontradas: (total, busca, categoria) =>
       `${total} ${total === 1 ? "strumento trovato" : "strumenti trovati"} per “${busca}”${categoria ? ` in ${categoria}` : ""}`,
@@ -105,7 +105,7 @@ export const it: Textos = {
     verTodas: (total) => `Vedi tutti i ${total}`,
     curadoria: "Contenuti in continuo aggiornamento",
     classificacoes:
-      "Le etichette mostrano a che punto è la nostra esplorazione.",
+      "Le etichette mostrano a che punto è la mia esplorazione.",
     ligacao:
       "a e i o il lo la gli le l un uno una di d del dello della dell dei degli delle da in nel nella su con per che mio mia come al allo alla all",
   },

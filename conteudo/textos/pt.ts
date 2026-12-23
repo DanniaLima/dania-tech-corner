@@ -95,7 +95,7 @@ export const pt = {
   catalogo: {
     rotulo: "CURIOSIDADE EM AÇÃO",
     titulo: "Descobertas recentes.",
-    texto: "Ferramentas e tecnologias no nosso radar.",
+    texto: "Ferramentas e tecnologias no meu radar.",
     tituloBusca: "Resultados da busca.",
     encontradas: (total: number, busca: string, categoria: string | null) =>
       `${total} ${total === 1 ? "ferramenta encontrada" : "ferramentas encontradas"} para “${busca}”${categoria ? ` em ${categoria}` : ""}`,
@@ -116,7 +116,7 @@ export const pt = {
     sugestoes: ["deploy", "banco de dados", "imagem", "sem código"],
     verTodas: (total: number) => `Ver todas as ${total}`,
     curadoria: "Conteúdo em curadoria contínua",
-    classificacoes: "As classificações refletem o estágio da nossa exploração.",
+    classificacoes: "As classificações refletem o estágio da minha exploração.",
     // Palavras de ligação não decidem a busca: "banco de dados" = "banco" + "dados"
     ligacao:
       "a o as os e de da do das dos em na um uma com para por que meu minha como",

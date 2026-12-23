@@ -85,7 +85,7 @@ export const en: Textos = {
   catalogo: {
     rotulo: "CURIOSITY IN ACTION",
     titulo: "Recent discoveries.",
-    texto: "Tools and technologies on our radar.",
+    texto: "Tools and technologies on my radar.",
     tituloBusca: "Search results.",
     encontradas: (total, busca, categoria) =>
       `${total} ${total === 1 ? "tool" : "tools"} found for “${busca}”${categoria ? ` in ${categoria}` : ""}`,
@@ -104,7 +104,7 @@ export const en: Textos = {
     sugestoes: ["deploy", "database", "image", "no code"],
     verTodas: (total) => `See all ${total}`,
     curadoria: "Always being updated",
-    classificacoes: "The labels show how far along our exploration is.",
+    classificacoes: "The labels show how far along my exploration is.",
     ligacao:
       "a an the and or of to in on at by for from with my your i you is are how what",
   },
