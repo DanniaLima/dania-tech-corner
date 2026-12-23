@@ -14,11 +14,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: "Dannia Tech Corner — Explore. Learn. Build.",
   description:
-    "Um espaço para explorar tecnologias, conhecer ferramentas e encontrar inspiração para o próximo projeto.",
+    "Ferramentas de tecnologia explicadas para quem está começando, com o que eu testei, onde travei e o que aprendi. Por Dannia Lima.",
   openGraph: {
     title: "Dannia Tech Corner — Explore. Learn. Build.",
     description:
-      "Um espaço para explorar tecnologias, conhecer ferramentas e encontrar inspiração para o próximo projeto.",
+      "Ferramentas de tecnologia explicadas para quem está começando, com o que eu testei, onde travei e o que aprendi. Por Dannia Lima.",
     url: SITE,
     siteName: "Dannia Tech Corner",
     locale: "pt_BR",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Dannia Tech Corner — Explore. Learn. Build.",
     description:
-      "Um espaço para explorar tecnologias, conhecer ferramentas e encontrar inspiração para o próximo projeto.",
+      "Ferramentas de tecnologia explicadas para quem está começando, com o que eu testei, onde travei e o que aprendi. Por Dannia Lima.",
   },
   icons: {
     icon: [
