@@ -32,42 +32,36 @@ const categories = [
     name: "Developer Lab",
     detail: "Linguagens, frameworks e ferramentas para quem constrói.",
     icon: Code2,
-    count: "08 ferramentas",
     tone: "blue",
   },
   {
     name: "AI Universe",
     detail: "Inteligência artificial aplicada à criação e produtividade.",
     icon: Sparkles,
-    count: "07 ferramentas",
     tone: "violet",
   },
   {
     name: "Creative Studio",
     detail: "Design, vídeo e novas formas de expressão digital.",
     icon: Palette,
-    count: "06 ferramentas",
     tone: "pink",
   },
   {
     name: "Web & Infrastructure",
     detail: "A infraestrutura que mantém a web em movimento.",
     icon: Layers3,
-    count: "04 ferramentas",
     tone: "cyan",
   },
   {
     name: "WordPress Hub",
     detail: "O universo de criação e publicação com WordPress.",
     icon: Command,
-    count: "01 ferramenta",
     tone: "blue",
   },
   {
     name: "Learn & Play",
     detail: "Aprender tecnologia também pode ser divertido.",
     icon: Atom,
-    count: "01 ferramenta",
     tone: "amber",
   },
 ];
@@ -185,6 +179,11 @@ const tools = [
     description: "Plataforma para construir e publicar experiências web.",
   },
 ];
+
+function categoryCount(name: string) {
+  const total = tools.filter((tool) => tool.category === name).length;
+  return `${total.toString().padStart(2, "0")} ${total === 1 ? "ferramenta" : "ferramentas"}`;
+}
 
 function Typewriter() {
   const fullText = "Explore o futuro.\nConstrua o que\nvem.";
@@ -574,7 +573,7 @@ export function HomePage() {
         </Reveal>
         <div className="category-grid">
           {categories.map(
-            ({ name, detail, icon: Icon, count, tone }, index) => (
+            ({ name, detail, icon: Icon, tone }, index) => (
               <Reveal key={name} delay={index * 100}>
                 <a className="category-card h-full block" href="#discoveries">
                   <div className={`category-icon ${tone}`}>
@@ -584,7 +583,7 @@ export function HomePage() {
                   <h3>{name}</h3>
                   <p>{detail}</p>
                   <div className="category-footer">
-                    <span>{count}</span>
+                    <span>{categoryCount(name)}</span>
                     <ArrowUpRight size={15} />
                   </div>
                 </a>
@@ -617,8 +616,8 @@ export function HomePage() {
 
         {results.length > 0 ? (
           <div className="tool-grid">
-            {results.slice(0, 6).map((tool, index) => (
-              <Reveal key={tool.name} delay={index * 100}>
+            {results.map((tool, index) => (
+              <Reveal key={tool.name} delay={(index % 3) * 100}>
                 <ToolCard tool={tool} />
               </Reveal>
             ))}
