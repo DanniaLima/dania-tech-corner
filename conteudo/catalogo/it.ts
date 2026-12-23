@@ -40,6 +40,20 @@ export const catalogoIt: Record<string, TextoDaFerramenta> = {
     busca:
       "java backend api server programmare programmazione codice code applicazione applicazioni",
   },
+  "VS Code": {
+    type: "Editor",
+    description:
+      "Editor di codice gratuito e leggero, per quasi tutti i linguaggi.",
+    busca:
+      "visual studio code vscode editor scrivere codice programmare programmazione html css javascript estensioni terminale frontend sviluppo principiante principianti gratis gratuito",
+  },
+  GitHub: {
+    type: "Codice",
+    description:
+      "Conserva il codice online, con la cronologia delle modifiche.",
+    busca:
+      "git repository salvare codice versione versioni cronologia commit push collaborare progetto progetti open source programmazione gratis gratuito piattaforma",
+  },
   "Bolt.new": {
     type: "AI builder",
     description: "Descrivi quello che vuoi e l’AI crea l’app nel browser.",
@@ -63,6 +77,13 @@ export const catalogoIt: Record<string, TextoDaFerramenta> = {
     description: "Per fare post, presentazioni e locandine con modelli pronti.",
     busca:
       "immagine immagini image logo post social instagram presentazione slide locandina volantino grafica modello template creare immagini piattaforma",
+  },
+  Figma: {
+    type: "Design",
+    description:
+      "Per disegnare le schermate di un sito o di un’app prima del codice.",
+    busca:
+      "design interfaccia ui ux schermata schermate sito siti app applicazione layout wireframe prototipo prototipi disegnare disegno componenti grafica piattaforma",
   },
   "Flexbox Froggy": {
     type: "Per imparare",

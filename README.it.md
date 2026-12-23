@@ -18,7 +18,7 @@ Quando ho deciso di entrare in questo settore, mi è mancata una base solida. Ho
 
 ## Cosa funziona già
 
-- **Catalogo con 12 strumenti**, in sei categorie, ognuno con il suo stato: in uso o provato.
+- **Catalogo con 15 strumenti**, in sei categorie, ognuno con il suo stato: in uso o provato.
 - **Quattro schede complete**, con la mia esperienza e una guida passo passo: [Vercel](https://dannia-tech-corner.vercel.app/it/tools/vercel), [Netlify](https://dannia-tech-corner.vercel.app/it/tools/netlify), [WordPress](https://dannia-tech-corner.vercel.app/it/tools/wordpress) e [Supabase](https://dannia-tech-corner.vercel.app/it/tools/supabase). Gli altri strumenti portano al sito ufficiale.
 - **Ricerca e filtro per categoria.** Restano entrambi nell'indirizzo della pagina, così il pulsante Indietro ti riporta allo stesso elenco.
 - **Tre lingue**, ognuna con il suo indirizzo.
@@ -44,21 +44,25 @@ Quando ho deciso di entrare in questo settore, mi è mancata una base solida. Ho
 - [x] Revisione di accessibilità, SEO e versione per telefono
 - [x] Tipografia rivista, con i font caricati dal sito stesso
 - [x] Pagina sulla privacy
+- [x] Altri tre strumenti nel catalogo: Figma, VS Code e GitHub
 
 ### ⏳ Prossime schede
 
 - [ ] IntelliJ IDEA
 - [ ] Spring Boot
+- [ ] VS Code
+- [ ] GitHub
 - [ ] Bolt.new
 - [ ] Lovable
 - [ ] Midjourney
 - [ ] Canva
+- [ ] Figma
 - [ ] Flexbox Froggy
 - [ ] Runway
 
 ### 💡 Idee, senza scadenza
 
-- Arrivare ai 23 strumenti della mia lista iniziale (oggi sono 12)
+- Completare i 23 strumenti della mia lista iniziale (oggi il catalogo ne ha 15)
 - Una pagina solo per il catalogo e una per ogni categoria
 - Filtri per prezzo e per stato, e ordinamento per nome o data
 - Una sezione di guide

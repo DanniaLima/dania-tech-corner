@@ -1,6 +1,8 @@
 /* Logos oficiais, sem mudar cor nem desenho. "2" = um arquivo para cada tema.
    Spring não permite o uso do logo, e o Canva não deixa claro: ficam com a letra. */
 const logos: Record<string, 1 | 2> = {
+  figma: 1,
+  github: 2,
   intellij: 1,
   lovable: 1,
   midjourney: 2,
@@ -8,6 +10,7 @@ const logos: Record<string, 1 | 2> = {
   runway: 2,
   supabase: 1,
   vercel: 2,
+  vscode: 1,
   wordpress: 2,
 };
 

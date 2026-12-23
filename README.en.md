@@ -18,7 +18,7 @@ When I decided to get into tech, I felt I was missing a solid foundation. I had 
 
 ## What already works
 
-- **A catalog of 12 tools**, in six categories, each with its status: in use or tried.
+- **A catalog of 15 tools**, in six categories, each with its status: in use or tried.
 - **Four complete tool pages**, with my own experience and a step-by-step guide: [Vercel](https://dannia-tech-corner.vercel.app/en/tools/vercel), [Netlify](https://dannia-tech-corner.vercel.app/en/tools/netlify), [WordPress](https://dannia-tech-corner.vercel.app/en/tools/wordpress) and [Supabase](https://dannia-tech-corner.vercel.app/en/tools/supabase). The other tools link to their official sites.
 - **Search and category filter.** Both are kept in the page address, so the back button takes you to the same list.
 - **Three languages**, each with its own address.
@@ -44,21 +44,25 @@ When I decided to get into tech, I felt I was missing a solid foundation. I had 
 - [x] Accessibility, SEO and mobile review
 - [x] Typography review, with fonts served from the site itself
 - [x] Privacy page
+- [x] Three more tools in the catalog: Figma, VS Code and GitHub
 
 ### ⏳ Next tool pages
 
 - [ ] IntelliJ IDEA
 - [ ] Spring Boot
+- [ ] VS Code
+- [ ] GitHub
 - [ ] Bolt.new
 - [ ] Lovable
 - [ ] Midjourney
 - [ ] Canva
+- [ ] Figma
 - [ ] Flexbox Froggy
 - [ ] Runway
 
 ### 💡 Ideas, with no deadline
 
-- Reach the 23 tools on my original list (12 so far)
+- Complete the 23 tools on my original list (the catalog has 15 today)
 - A page just for the catalog and one for each category
 - Filters by price and status, and sorting by name or date
 - A guides section

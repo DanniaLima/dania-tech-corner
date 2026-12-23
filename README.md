@@ -18,7 +18,7 @@ Quando decidi entrar nessa área, senti falta de uma base sólida. Tive que busc
 
 ## O que já funciona
 
-- **Catálogo com 12 ferramentas**, em seis categorias, cada uma com o seu estado: em uso ou testado.
+- **Catálogo com 15 ferramentas**, em seis categorias, cada uma com o seu estado: em uso ou testado.
 - **Quatro fichas completas**, com a minha experiência e um passo a passo: [Vercel](https://dannia-tech-corner.vercel.app/tools/vercel), [Netlify](https://dannia-tech-corner.vercel.app/tools/netlify), [WordPress](https://dannia-tech-corner.vercel.app/tools/wordpress) e [Supabase](https://dannia-tech-corner.vercel.app/tools/supabase). As outras ferramentas levam ao site oficial.
 - **Busca e filtro por categoria.** Os dois ficam no endereço da página, então o botão voltar mantém a lista.
 - **Três idiomas**, cada um com o seu endereço.
@@ -44,21 +44,25 @@ Quando decidi entrar nessa área, senti falta de uma base sólida. Tive que busc
 - [x] Revisão de acessibilidade, SEO e celular
 - [x] Tipografia revista, com as fontes no próprio site
 - [x] Página de privacidade
+- [x] Mais três ferramentas no catálogo: Figma, VS Code e GitHub
 
 ### ⏳ Próximas fichas
 
 - [ ] IntelliJ IDEA
 - [ ] Spring Boot
+- [ ] VS Code
+- [ ] GitHub
 - [ ] Bolt.new
 - [ ] Lovable
 - [ ] Midjourney
 - [ ] Canva
+- [ ] Figma
 - [ ] Flexbox Froggy
 - [ ] Runway
 
 ### 💡 Ideias, sem prazo
 
-- Chegar às 23 ferramentas da minha lista original (hoje são 12)
+- Completar as 23 ferramentas da minha lista original (hoje o catálogo tem 15)
 - Uma página só para o catálogo e uma para cada categoria
 - Filtros por preço e por estado, e ordem por nome ou data
 - Uma seção de guias

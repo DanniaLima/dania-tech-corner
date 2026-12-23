@@ -101,6 +101,30 @@ export const ferramentas: Ferramenta[] = [
     description: "Para criar o backend em Java com menos configuração.",
   },
   {
+    name: "VS Code",
+    busca:
+      "visual studio code vscode editor escrever código programar programação html css javascript extensões terminal frontend desenvolvimento iniciante grátis",
+    site: "https://code.visualstudio.com/",
+    type: "Editor",
+    category: "Developer Lab",
+    color: "vscode",
+    mark: "VS",
+    status: "Em uso",
+    description: "Editor de código gratuito e leve, para quase toda linguagem.",
+  },
+  {
+    name: "GitHub",
+    busca:
+      "git repositório guardar código versão versões histórico commit push colaborar projeto open source código aberto programação grátis plataforma",
+    site: "https://github.com/",
+    type: "Código",
+    category: "Developer Lab",
+    color: "github",
+    mark: "GH",
+    status: "Em uso",
+    description: "Guarda o código na internet, com o histórico das mudanças.",
+  },
+  {
     name: "Bolt.new",
     busca:
       "inteligência artificial sem código no code criar site criar app aplicativo prompt gerar código aplicação aplicações",
@@ -145,9 +169,22 @@ export const ferramentas: Ferramenta[] = [
     category: "Creative Studio",
     color: "canva",
     mark: "C",
-    status: "Testado",
+    status: "Em uso",
     description:
       "Para fazer posts, apresentações e cartazes com modelos prontos.",
+  },
+  {
+    name: "Figma",
+    busca:
+      "design interface ui ux tela telas site app aplicativo layout wireframe protótipo desenhar desenho componentes plataforma",
+    site: "https://www.figma.com/",
+    type: "Design",
+    category: "Creative Studio",
+    color: "figma",
+    mark: "F",
+    status: "Em uso",
+    description:
+      "Para desenhar as telas de um site ou aplicativo antes do código.",
   },
   {
     name: "Flexbox Froggy",

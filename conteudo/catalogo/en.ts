@@ -39,6 +39,18 @@ export const catalogoEn: Record<string, TextoDaFerramenta> = {
     busca:
       "java backend api server program programming code coding app apps application applications",
   },
+  "VS Code": {
+    type: "Editor",
+    description: "A free, lightweight code editor for almost any language.",
+    busca:
+      "visual studio code vscode editor write code coding program programming html css javascript extensions terminal frontend development beginner beginners free",
+  },
+  GitHub: {
+    type: "Code",
+    description: "Keeps your code online, with the history of every change.",
+    busca:
+      "git repository repo store save code version versions history commit push collaborate project projects open source programming free platform",
+  },
   "Bolt.new": {
     type: "AI builder",
     description: "You describe what you want, and AI builds it in the browser.",
@@ -62,6 +74,12 @@ export const catalogoEn: Record<string, TextoDaFerramenta> = {
     description: "Make posts, presentations and posters from templates.",
     busca:
       "image images logo post social media instagram presentation slides poster flyer art template templates create images platform",
+  },
+  Figma: {
+    type: "Design",
+    description: "Design the screens of a site or app before writing the code.",
+    busca:
+      "design interface ui ux screen screens site website app layout wireframe prototype prototypes mockup draw drawing components platform",
   },
   "Flexbox Froggy": {
     type: "Learning",
