@@ -223,7 +223,7 @@ select {
   border-color: var(--accent);
 }
 .header-button:focus-visible,
-.theme-list button:focus-visible {
+.theme-list [role]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -242,7 +242,11 @@ select {
   background: var(--surface);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
 }
-.theme-list button {
+.idioma-button {
+  font-size: var(--t-apoio);
+  font-weight: 700;
+}
+.theme-list [role] {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -255,15 +259,15 @@ select {
   font-weight: 500;
   cursor: pointer;
 }
-.theme-list button:hover,
-.theme-list button:focus-visible,
+.theme-list [role]:hover,
+.theme-list [role]:focus-visible,
 .theme-list [aria-checked="true"] {
   color: var(--foreground);
 }
-.theme-list button:hover {
+.theme-list [role]:hover {
   background: var(--surface-raised);
 }
-.theme-list button:focus-visible {
+.theme-list [role]:focus-visible {
   outline-offset: -2px;
 }
 .theme-check {
@@ -1444,6 +1448,7 @@ select {
     transform-origin: left;
   }
   .nav-actions {
+    gap: 8px;
     margin-left: auto;
   }
   .nav-cta {

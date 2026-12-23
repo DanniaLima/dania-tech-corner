@@ -18,6 +18,10 @@ import {
   WandSparkles,
   X,
 } from "lucide-react";
+import { catalogo, type Ferramenta } from "@/conteudo/catalogo";
+import type { EnderecoDaFicha } from "@/conteudo/ferramentas";
+import { textos } from "@/conteudo/textos";
+import { inicio, type Idioma } from "@/lib/idiomas";
 import { MatrixBackground } from "./MatrixBackground"; // Importando o efeito
 import { SiteFooter } from "./site-footer";
 import { Logo } from "./logo";
@@ -28,192 +32,33 @@ import { useTheme } from "./use-theme";
 const categories = [
   {
     name: "Developer Lab",
-    detail: "Linguagens, frameworks e ferramentas para quem constrói.",
     icon: Code2,
     tone: "blue",
   },
   {
     name: "AI Universe",
-    detail: "Inteligência artificial aplicada à criação e produtividade.",
     icon: Sparkles,
     tone: "violet",
   },
   {
     name: "Creative Studio",
-    detail: "Design, vídeo e novas formas de expressão digital.",
     icon: Palette,
     tone: "pink",
   },
   {
     name: "Web & Infrastructure",
-    detail: "A infraestrutura que mantém a web em movimento.",
     icon: Layers3,
     tone: "cyan",
   },
   {
     name: "WordPress Hub",
-    detail: "O universo de criação e publicação com WordPress.",
     icon: Command,
     tone: "blue",
   },
   {
     name: "Learn & Play",
-    detail: "Aprender tecnologia também pode ser divertido.",
     icon: Atom,
     tone: "amber",
-  },
-];
-
-// url: a ficha da ferramenta, quando existir em conteudo/ferramentas
-// (ex.: "/tools/vercel"), ou o site oficial.
-// busca: palavras que não aparecem no cartão, mas que alguém digitaria.
-// Só o que a ferramenta faz de verdade.
-const tools = [
-  {
-    name: "Vercel",
-    busca:
-      "deploy publicar publicação publish hospedar hospedagem hosting colocar no ar site html github nextjs react frontend domínio grátis",
-    url: "/tools/vercel",
-    type: "Plataforma",
-    category: "Web & Infrastructure",
-    color: "vercel",
-    mark: "▲",
-    status: "Em uso",
-    description: "Publica sites e aplicações web direto do GitHub.",
-  },
-  {
-    name: "Supabase",
-    busca:
-      "banco de dados database sql postgresql postgres tabela login autenticação auth backend api grátis plataforma",
-    url: "/tools/supabase",
-    type: "Backend",
-    category: "Web & Infrastructure",
-    color: "supabase",
-    mark: "S",
-    status: "Em uso",
-    description: "Um banco de dados na nuvem, já com painel e login prontos.",
-  },
-  {
-    name: "WordPress",
-    busca:
-      "blog criar site plugin plugins tema temas elementor cms sem código no code loja página plataforma",
-    url: "/tools/wordpress",
-    type: "Publicação web",
-    category: "WordPress Hub",
-    color: "wordpress",
-    mark: "W",
-    status: "Testado",
-    description: "Para montar um site e editar textos e imagens por um painel.",
-  },
-  {
-    name: "Netlify",
-    busca:
-      "deploy publicar publicação publish hospedar hospedagem hosting colocar no ar site html github formulário form contato react frontend domínio grátis",
-    url: "/tools/netlify",
-    type: "Plataforma",
-    category: "Web & Infrastructure",
-    color: "netlify",
-    mark: "N",
-    status: "Em uso",
-    description: "Põe o site no ar e guarda as mensagens do formulário.",
-  },
-  {
-    name: "IntelliJ IDEA",
-    busca:
-      "java kotlin backend programar programação código code editor escrever código desenvolvimento",
-    url: "https://www.jetbrains.com/idea/",
-    type: "IDE",
-    category: "Developer Lab",
-    color: "intellij",
-    mark: "IJ",
-    status: "Em uso",
-    description: "Editor de código completo, feito para Java e Kotlin.",
-  },
-  {
-    name: "Spring Boot",
-    busca:
-      "java backend api servidor server programar programação código code aplicação aplicações",
-    url: "https://spring.io/projects/spring-boot",
-    type: "Framework",
-    category: "Developer Lab",
-    color: "spring",
-    mark: "S",
-    status: "Em uso",
-    description: "Para criar o backend em Java com menos configuração.",
-  },
-  {
-    name: "Bolt.new",
-    busca:
-      "inteligência artificial sem código no code criar site criar app aplicativo prompt gerar código aplicação aplicações",
-    url: "https://bolt.new/",
-    type: "AI builder",
-    category: "AI Universe",
-    color: "bolt",
-    mark: "ϟ",
-    status: "Testado",
-    description: "Você descreve o que quer, e a IA monta o app no navegador.",
-  },
-  {
-    name: "Lovable",
-    busca:
-      "inteligência artificial sem código no code criar site criar app aplicativo prompt gerar código aplicação aplicações",
-    url: "https://lovable.dev/",
-    type: "AI builder",
-    category: "AI Universe",
-    color: "lovable",
-    mark: "L",
-    status: "Testado",
-    description: "Você conversa com a IA, e ela cria o site ou o aplicativo.",
-  },
-  {
-    name: "Midjourney",
-    busca:
-      "imagem imagens image gerar imagem desenho ilustração arte foto criar imagem prompt inteligência artificial",
-    url: "https://www.midjourney.com/",
-    type: "Imagem",
-    category: "Creative Studio",
-    color: "midjourney",
-    mark: "M",
-    status: "Testado",
-    description: "Cria imagens a partir do que você escreve.",
-  },
-  {
-    name: "Canva",
-    busca:
-      "imagem imagens image logo post redes sociais instagram apresentação slides cartaz arte modelo template criar imagem plataforma",
-    url: "https://www.canva.com/",
-    type: "Design",
-    category: "Creative Studio",
-    color: "canva",
-    mark: "C",
-    status: "Testado",
-    description:
-      "Para fazer posts, apresentações e cartazes com modelos prontos.",
-  },
-  {
-    name: "Flexbox Froggy",
-    busca:
-      "css layout alinhar jogo jogos game aprender aula exercício frontend iniciante estudar grátis",
-    url: "https://flexboxfroggy.com/#pt-br",
-    type: "Aprendizado",
-    category: "Learn & Play",
-    color: "froggy",
-    mark: "F",
-    status: "Testado",
-    description:
-      "Um jogo de levar sapos até as folhas para aprender CSS Flexbox.",
-  },
-  {
-    name: "Runway",
-    busca:
-      "vídeos vídeo editar video gerar video inteligência artificial filme animação criar video prompt",
-    url: "https://runway.com/",
-    type: "Vídeo",
-    category: "Creative Studio",
-    color: "runway",
-    mark: "R",
-    status: "Testado",
-    description: "Cria e edita vídeos com inteligência artificial.",
   },
 ];
 
@@ -225,41 +70,27 @@ function semAcento(texto: string) {
     .toLowerCase();
 }
 
-// Palavras de ligação não decidem nada: "banco de dados" = "banco" + "dados"
-const ligacao = new Set(
-  "a o as os e de da do das dos em na um uma com para por que meu minha como".split(
-    " ",
-  ),
-);
-
 /** Todas as palavras digitadas precisam aparecer, em qualquer ordem. */
-function combina(texto: string, busca: string) {
-  // Quem busca "IA" também quer ver "AI" e "inteligência artificial"
-  const onde = ` ${semAcento(texto).replace(/\bai\b|inteligencia artificial/g, "$& ia")}`;
+function combina(texto: string, busca: string, ligacao: string[]) {
+  // Quem busca "IA" também quer ver "AI" e "inteligência artificial".
+  // Só "AI" em maiúsculas: em italiano, "ai" é uma palavra comum
+  const comIa = texto.replace(
+    /\bAI\b|[Ii]ntelig[eê]ncia artificial|[Ii]ntelligenza artificiale/g,
+    "$& IA AI",
+  );
+  const onde = ` ${semAcento(comIa)}`;
   const palavras = semAcento(busca)
     .split(/[^a-z0-9.]+/)
     .filter(Boolean);
-  const uteis = palavras.filter((palavra) => !ligacao.has(palavra));
+  const uteis = palavras.filter((palavra) => !ligacao.includes(palavra));
   return (uteis.length > 0 ? uteis : palavras).every((palavra) =>
     // Palavra curta, como "IA" ou "git", só vale no começo de outra
     onde.includes(palavra.length < 4 ? ` ${palavra}` : palavra),
   );
 }
 
-// O que sugerir quando a busca não encontra nada
-const sugestoes = ["deploy", "banco de dados", "imagem", "sem código"];
-
-function toolsIn(name: string) {
-  return tools.filter((tool) => tool.category === name).length;
-}
-
-function categoryCount(name: string) {
-  const total = toolsIn(name);
-  return `${total.toString().padStart(2, "0")} ${total === 1 ? "ferramenta" : "ferramentas"}`;
-}
-
-function Typewriter() {
-  const fullText = "Explore o futuro.\nConstrua o que\nvem.";
+function Typewriter({ linhas }: { linhas: string[] }) {
+  const fullText = linhas.join("\n");
   const [currentText, setCurrentText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -295,16 +126,21 @@ function Typewriter() {
 
     timeout = setTimeout(handleType, 100);
     return () => clearTimeout(timeout);
-  }, [currentIndex, isDeleting]);
+  }, [currentIndex, isDeleting, fullText]);
 
   const lines = currentText.split("\n");
 
   return (
     <span className="relative block">
       <span className="invisible flex flex-col pointer-events-none">
-        <span className="text-foreground">Explore o futuro.</span>
-        <span className="highlight">Construa o que</span>
-        <span className="highlight">vem.</span>
+        {linhas.map((linha, index) => (
+          <span
+            key={linha}
+            className={index === 0 ? "text-foreground" : "highlight"}
+          >
+            {linha}
+          </span>
+        ))}
       </span>
 
       <span className="absolute inset-0 flex flex-col">
@@ -398,13 +234,22 @@ function useCenteredCard(cards: unknown) {
   }, [cards]);
 }
 
-function ToolCard({ tool }: { tool: (typeof tools)[number] }) {
-  const external = tool.url.startsWith("http");
+function ToolCard({
+  tool,
+  ficha,
+  idioma,
+}: {
+  tool: Ferramenta;
+  ficha?: EnderecoDaFicha;
+  idioma: Idioma;
+}) {
+  const t = textos[idioma];
+  const external = !ficha;
 
   return (
     <a
       className="tool-card h-full"
-      href={tool.url}
+      href={ficha?.url ?? tool.site}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
     >
@@ -415,8 +260,12 @@ function ToolCard({ tool }: { tool: (typeof tools)[number] }) {
       <h3>{tool.name}</h3>
       <p>{tool.description}</p>
       <span className="tool-link">
-        {external ? "Site oficial" : "Ver ficha"}
-        {external && <span className="sr-only"> (abre em nova aba)</span>}
+        {external
+          ? t.siteOficial
+          : ficha.emPortugues
+            ? t.catalogo.fichaEmPortugues
+            : t.catalogo.verFicha}
+        {external && <span className="sr-only"> ({t.novaAba})</span>}
         {external ? <ArrowUpRight size={15} /> : <ArrowRight size={15} />}
       </span>
       <div className="tool-card-bottom">
@@ -425,7 +274,7 @@ function ToolCard({ tool }: { tool: (typeof tools)[number] }) {
           className={`status status-${tool.status === "Em uso" ? "active" : tool.status === "Testado" ? "tested" : "research"}`}
         >
           <span />
-          {tool.status}
+          {t.status[tool.status]}
         </span>
       </div>
     </a>
@@ -439,7 +288,9 @@ function CategoryMenu({
   options,
   category,
   setCategory,
+  nome,
 }: {
+  nome: string;
   options: Opcao[];
   category: string | null;
   setCategory: (category: string | null) => void;
@@ -458,14 +309,14 @@ function CategoryMenu({
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
-        Categoria: {atual.label} <span>{atual.total}</span>
+        {nome}: {atual.label} <span>{atual.total}</span>
         <ChevronDown size={17} />
       </button>
       {open && (
         <div
           className="theme-list"
           role="menu"
-          aria-label="Categoria"
+          aria-label={nome}
           onKeyDown={andarNaLista}
         >
           {options.map(({ label, value, total }) => (
@@ -548,16 +399,19 @@ function CatalogFilter({
   found,
   query,
   clearQuery,
+  idioma,
 }: {
+  idioma: Idioma;
   category: string | null;
   setCategory: (category: string | null) => void;
-  found: typeof tools;
+  found: Ferramenta[];
   query: string;
   clearQuery: () => void;
 }) {
+  const t = textos[idioma].catalogo;
   // Com busca, cada número conta só o que a busca encontrou
   const options = [
-    { label: "Todas", value: null, total: found.length },
+    { label: t.todas, value: null, total: found.length },
     ...categories.map(({ name }) => ({
       label: name,
       value: name,
@@ -566,22 +420,19 @@ function CatalogFilter({
   ];
 
   return (
-    <div
-      className="catalog-filter"
-      role="group"
-      aria-label="Filtrar ferramentas por categoria"
-    >
+    <div className="catalog-filter" role="group" aria-label={t.filtrar}>
       {query && (
         <button
           type="button"
           className="busca-atual"
           onClick={clearQuery}
-          aria-label={`Limpar busca por ${query}`}
+          aria-label={t.limpar(query)}
         >
           <b>“{query}”</b> <X size={14} />
         </button>
       )}
       <CategoryMenu
+        nome={t.categoria}
         options={options}
         category={category}
         setCategory={setCategory}
@@ -602,7 +453,16 @@ function CatalogFilter({
   );
 }
 
-export function HomePage() {
+export function HomePage({
+  idioma,
+  fichas,
+}: {
+  idioma: Idioma;
+  /** Endereço de cada ficha pronta, pelo slug. */
+  fichas: Record<string, EnderecoDaFicha>;
+}) {
+  const t = textos[idioma];
+  const tools = catalogo[idioma];
   const [theme, setTheme] = useTheme();
   const [texto, setQuery] = useState("");
   const query = texto.trim(); // só espaços não é busca
@@ -610,16 +470,16 @@ export function HomePage() {
   const [todas, setTodas] = useState(false);
   const grade = useRef<HTMLDivElement>(null);
 
-  const found = useMemo(
-    () =>
-      tools.filter((tool) =>
-        combina(
-          `${tool.name} ${tool.type} ${tool.category} ${tool.description} ${tool.busca}`,
-          query,
-        ),
+  const found = useMemo(() => {
+    const ligacao = t.catalogo.ligacao.split(" ");
+    return tools.filter((tool) =>
+      combina(
+        `${tool.name} ${tool.type} ${tool.category} ${tool.description} ${tool.busca}`,
+        query,
+        ligacao,
       ),
-    [query],
-  );
+    );
+  }, [query, tools, t]);
   const results = useMemo(
     () => found.filter((tool) => !category || tool.category === category),
     [found, category],
@@ -642,10 +502,19 @@ export function HomePage() {
       document.getElementById(id)?.focus(),
     );
   useCenteredCard(results);
+  const contagem = (categoria: string) => {
+    const total = tools.filter((tool) => tool.category === categoria).length;
+    return `${total.toString().padStart(2, "0")} ${t.categorias.ferramentas(total)}`;
+  };
 
   return (
     <main>
-      <SiteHeader theme={theme} setTheme={setTheme} />
+      <SiteHeader
+        idioma={idioma}
+        caminhos={inicio}
+        theme={theme}
+        setTheme={setTheme}
+      />
 
       <section className="hero relative" id="home">
         {/* O EFEITO MATRIX ENTRA AQUI */}
@@ -657,17 +526,15 @@ export function HomePage() {
           {/* z-10 garante que o texto fica na frente */}
           <div className="hero-copy">
             <div className="eyebrow animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
-              <span className="eyebrow-dot" /> UM LABORATÓRIO DE DESCOBERTAS
-              DIGITAIS
+              <span className="eyebrow-dot" /> {t.abertura.rotulo}
             </div>
 
             <h1 className="animate-in fade-in duration-700 delay-200">
-              <Typewriter />
+              <Typewriter linhas={t.abertura.titulo} />
             </h1>
 
             <p className="hero-description animate-in fade-in slide-in-from-bottom-6 duration-700 delay-300">
-              Um espaço para explorar tecnologias, conhecer ferramentas e
-              encontrar inspiração para o próximo projeto.
+              {t.abertura.descricao}
             </p>
             <form
               className="hero-search animate-in fade-in slide-in-from-bottom-8 duration-700 delay-400"
@@ -687,11 +554,11 @@ export function HomePage() {
                   // Busca nova procura em todas as categorias
                   if (novo.trim() && novo.trim() !== query) setCategory(null);
                 }}
-                placeholder="Busque ferramentas, ideias, tecnologias..."
-                aria-label="Buscar no catálogo de ferramentas"
+                placeholder={t.abertura.campo}
+                aria-label={t.abertura.campoNome}
               />
               <kbd>↵</kbd>
-              <button type="submit" aria-label="Buscar">
+              <button type="submit" aria-label={t.abertura.buscar}>
                 <ArrowRight size={17} />
               </button>
             </form>
@@ -701,13 +568,13 @@ export function HomePage() {
                 <i>T</i>
                 <i>C</i>
               </span>
-              <span>Curadoria independente, feita com curiosidade.</span>
+              <span>{t.abertura.nota}</span>
             </div>
           </div>
           <div
             className="hero-art"
             role="img"
-            aria-label="Ilustração abstrata de um laboratório digital"
+            aria-label={t.abertura.ilustracao}
           >
             <div className="orbit orbit-one" />
             <div className="orbit orbit-two animate-spin-slow" />
@@ -747,7 +614,7 @@ export function HomePage() {
           href="#categories"
           className="scroll-cue z-10 animate-in fade-in duration-1000 delay-700"
         >
-          <span>DESCUBRA</span>
+          <span>{t.abertura.descubra}</span>
           <ArrowDown size={13} />
         </a>
       </section>
@@ -756,17 +623,17 @@ export function HomePage() {
         <Reveal>
           <div className="section-heading">
             <div>
-              <span className="section-kicker">MAPA DE EXPLORAÇÃO</span>
-              <h2>Um universo de possibilidades.</h2>
-              <p>Encontre seu próximo ponto de partida.</p>
+              <span className="section-kicker">{t.categorias.rotulo}</span>
+              <h2>{t.categorias.titulo}</h2>
+              <p>{t.categorias.texto}</p>
             </div>
             <a className="text-link" href="#discoveries" onClick={showAll}>
-              Ver todas as ferramentas <ArrowRight size={15} />
+              {t.categorias.verTodas} <ArrowRight size={15} />
             </a>
           </div>
         </Reveal>
         <div className="category-grid">
-          {categories.map(({ name, detail, icon: Icon, tone }, index) => (
+          {categories.map(({ name, icon: Icon, tone }, index) => (
             <Reveal key={name} delay={index * 100}>
               <a
                 className="category-card h-full block"
@@ -781,9 +648,9 @@ export function HomePage() {
                 </div>
                 <span className="category-index">0{index + 1}</span>
                 <h3>{name}</h3>
-                <p>{detail}</p>
+                <p>{t.categorias.detalhes[name]}</p>
                 <div className="category-footer">
-                  <span>{categoryCount(name)}</span>
+                  <span>{contagem(name)}</span>
                   <ArrowUpRight size={15} />
                 </div>
               </a>
@@ -796,29 +663,31 @@ export function HomePage() {
         <Reveal>
           <div className="section-heading">
             <div>
-              <span className="section-kicker">CURIOSIDADE EM AÇÃO</span>
+              <span className="section-kicker">{t.catalogo.rotulo}</span>
               <h2>
                 {query
-                  ? "Resultados da busca."
+                  ? t.catalogo.tituloBusca
                   : category
                     ? `${category}.`
-                    : "Descobertas recentes."}
+                    : t.catalogo.titulo}
               </h2>
               <p aria-live="polite">
                 {query
-                  ? `${results.length} ${results.length === 1 ? "ferramenta encontrada" : "ferramentas encontradas"} para “${query}”${category ? ` em ${category}` : ""}`
-                  : (categories.find(({ name }) => name === category)?.detail ??
-                    "Ferramentas e tecnologias no nosso radar.")}
+                  ? t.catalogo.encontradas(results.length, query, category)
+                  : category
+                    ? t.categorias.detalhes[category]
+                    : t.catalogo.texto}
               </p>
             </div>
             <span className="catalog-count">
               <span className="live-dot" />{" "}
-              {tools.length.toString().padStart(2, "0")} FERRAMENTAS NO CATÁLOGO
+              {tools.length.toString().padStart(2, "0")} {t.catalogo.total}
             </span>
           </div>
         </Reveal>
 
         <CatalogFilter
+          idioma={idioma}
           category={category}
           setCategory={setCategory}
           found={found}
@@ -836,7 +705,11 @@ export function HomePage() {
           >
             {results.map((tool, index) => (
               <Reveal key={tool.name} delay={(index % 3) * 100}>
-                <ToolCard tool={tool} />
+                <ToolCard
+                  tool={tool}
+                  ficha={tool.ficha ? fichas[tool.ficha] : undefined}
+                  idioma={idioma}
+                />
               </Reveal>
             ))}
           </div>
@@ -845,11 +718,7 @@ export function HomePage() {
             <Search size={22} />
             {category && found.length > 0 ? (
               <>
-                <p>
-                  Nada em {category}, mas há {found.length}{" "}
-                  {found.length === 1 ? "resultado" : "resultados"} em outras
-                  categorias.
-                </p>
+                <p>{t.catalogo.nadaNaCategoria(category, found.length)}</p>
                 <button
                   type="button"
                   onClick={() => {
@@ -857,17 +726,14 @@ export function HomePage() {
                     focarTodas();
                   }}
                 >
-                  Buscar em todas
+                  {t.catalogo.buscarEmTodas}
                 </button>
               </>
             ) : (
               <>
-                <p>
-                  Ainda não tenho nenhuma ferramenta para “{query}”. Experimente
-                  uma destas buscas:
-                </p>
+                <p>{t.catalogo.nada(query)}</p>
                 <div className="sugestoes">
-                  {sugestoes.map((sugestao) => (
+                  {t.catalogo.sugestoes.map((sugestao) => (
                     <button
                       key={sugestao}
                       type="button"
@@ -888,7 +754,7 @@ export function HomePage() {
                     focarTodas();
                   }}
                 >
-                  Ver todas as ferramentas
+                  {t.categorias.verTodas}
                 </button>
               </>
             )}
@@ -908,17 +774,15 @@ export function HomePage() {
               );
             }}
           >
-            Ver todas as {tools.length} <ArrowDown size={15} />
+            {t.catalogo.verTodas(tools.length)} <ArrowDown size={15} />
           </button>
         )}
         <Reveal>
           <div className="catalog-footnote">
             <span>
-              <Check size={14} /> Conteúdo em curadoria contínua
+              <Check size={14} /> {t.catalogo.curadoria}
             </span>
-            <span>
-              As classificações refletem o estágio da nossa exploração.
-            </span>
+            <span>{t.catalogo.classificacoes}</span>
           </div>
         </Reveal>
       </section>
@@ -930,34 +794,23 @@ export function HomePage() {
               <Sparkles size={21} />
             </div>
             <div>
-              <span className="section-kicker">A IDEIA POR TRÁS DO LAB</span>
+              <span className="section-kicker">{t.sobre.rotulo}</span>
               <h2>
-                Tecnologia não é só o que existe.
+                {t.sobre.titulo}
                 <br />
-                <span>É o que você pode criar com ela.</span>
+                <span>{t.sobre.destaque}</span>
               </h2>
-              <p>
-                Sou a Dannia Lima, brasileira na Itália e desenvolvedora web
-                júnior, em formação contínua. Quando decidi entrar nessa área,
-                senti falta de uma base sólida. Tive que buscar cada coisa em um
-                lugar diferente, e foi difícil. Por isso vou construindo aqui,
-                aos poucos, o meu próprio guia, e compartilho o que vou
-                aprendendo.
-              </p>
-              <p>
-                Todo mundo fala de IA, só que também precisamos entender a
-                estrutura por trás do que vemos online. É como uma casa: não dá
-                para levantar as paredes e esperar que ela seja segura sem antes
-                analisar o terreno e a fundação.
-              </p>
+              {t.sobre.paragrafos.map((paragrafo) => (
+                <p key={paragrafo}>{paragrafo}</p>
+              ))}
               <a
                 className="text-link manifesto-link"
                 href="https://dannialima.netlify.app/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Conhecer meu portfólio
-                <span className="sr-only"> (abre em nova aba)</span>
+                {t.sobre.portfolio}
+                <span className="sr-only"> ({t.novaAba})</span>
                 <ArrowUpRight size={16} />
               </a>
             </div>
@@ -965,7 +818,7 @@ export function HomePage() {
         </Reveal>
       </section>
 
-      <SiteFooter />
+      <SiteFooter idioma={idioma} />
     </main>
   );
 }

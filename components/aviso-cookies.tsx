@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { textos } from "@/conteudo/textos";
+import { privacidade, type Idioma } from "@/lib/idiomas";
 import "./aviso-cookies.css";
 
 const VISTO = "dtc-aviso";
@@ -9,7 +11,8 @@ const VISTO = "dtc-aviso";
  * Só informa: o site não usa cookies, então não há o que aceitar ou recusar.
  * Se um dia entrar algo que peça consentimento, este aviso não serve.
  */
-export function AvisoCookies() {
+export function AvisoCookies({ idioma }: { idioma: Idioma }) {
+  const t = textos[idioma].aviso;
   // Começa fechado: quem já leu não vê o aviso piscar ao abrir a página
   const [aberto, setAberto] = useState(false);
 
@@ -26,13 +29,10 @@ export function AvisoCookies() {
   return (
     <aside className="aviso" aria-labelledby="aviso-titulo">
       <div className="aviso-caixa">
-        <h2 id="aviso-titulo">Cookies e privacidade</h2>
-        <p>
-          Este site não usa cookies. Ele só conta as visitas, sem criar um
-          perfil seu, e lembra o tema que você escolheu.
-        </p>
+        <h2 id="aviso-titulo">{t.titulo}</h2>
+        <p>{t.texto}</p>
         <div className="aviso-acoes">
-          <a href="/privacidade">Ver a política</a>
+          <a href={privacidade[idioma]}>{t.politica}</a>
           <button
             type="button"
             onClick={() => {
@@ -40,7 +40,7 @@ export function AvisoCookies() {
               setAberto(false);
             }}
           >
-            Entendi
+            {t.entendi}
           </button>
         </div>
       </div>

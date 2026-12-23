@@ -11,25 +11,34 @@ import {
   Sun,
   X,
 } from "lucide-react";
+import { textos } from "@/conteudo/textos";
+import {
+  idiomas,
+  inicio,
+  listaDeIdiomas,
+  type Caminhos,
+  type Idioma,
+} from "@/lib/idiomas";
 import { Brand } from "./brand";
 import { useLista } from "./use-lista";
 import type { Theme } from "./use-theme";
 
+// Os nomes ficam em conteudo/textos, em "cabecalho"
 const sections = [
-  { id: "home", label: "Início" },
-  { id: "categories", label: "Categorias" },
-  { id: "discoveries", label: "Descobertas" },
-  { id: "about", label: "Sobre" },
-];
+  { id: "home" },
+  { id: "categories" },
+  { id: "discoveries" },
+  { id: "about" },
+] as const;
 
 const temas = [
-  { id: "light", label: "Claro", Icon: Sun },
-  { id: "dark", label: "Escuro", Icon: Moon },
-  { id: "system", label: "Sistema", Icon: Monitor },
+  { id: "light", Icon: Sun },
+  { id: "dark", Icon: Moon },
+  { id: "system", Icon: Monitor },
 ] as const;
 
 // Só um dos dois fica aberto por vez
-type Aberto = "menu" | "tema" | null;
+type Aberto = "menu" | "tema" | "idioma" | null;
 
 // Um botão só, com o ícone do tema atual. Ele abre a lista com as três opções.
 function ThemeControl({
@@ -37,12 +46,15 @@ function ThemeControl({
   setTheme,
   open,
   setAberto,
+  idioma,
 }: {
+  idioma: Idioma;
   theme: Theme;
   setTheme: (theme: Theme) => void;
   open: boolean;
   setAberto: (aberto: Aberto) => void;
 }) {
+  const t = textos[idioma].cabecalho;
   const setOpen = useCallback(
     (abrir: boolean) => setAberto(abrir ? "tema" : null),
     [setAberto],
@@ -56,7 +68,7 @@ function ThemeControl({
         ref={button}
         type="button"
         className="header-button"
-        aria-label={`Tema: ${atual.label}`}
+        aria-label={`${t.tema}: ${t[atual.id]}`}
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
@@ -67,10 +79,10 @@ function ThemeControl({
         <div
           className="theme-list"
           role="menu"
-          aria-label="Tema"
+          aria-label={t.tema}
           onKeyDown={andarNaLista}
         >
-          {temas.map(({ id, label, Icon }) => (
+          {temas.map(({ id, Icon }) => (
             <button
               key={id}
               type="button"
@@ -83,7 +95,7 @@ function ThemeControl({
               }}
             >
               <Icon size={16} />
-              {label}
+              {t[id]}
               {id === theme && <Check size={15} className="theme-check" />}
             </button>
           ))}
@@ -93,9 +105,71 @@ function ThemeControl({
   );
 }
 
+// Os idiomas são links de verdade: cada um tem o seu endereço, e nada precisa
+// ser guardado no navegador
+function IdiomaControl({
+  idioma,
+  caminhos,
+  open,
+  setAberto,
+}: {
+  idioma: Idioma;
+  caminhos: Caminhos;
+  open: boolean;
+  setAberto: (aberto: Aberto) => void;
+}) {
+  const t = textos[idioma].cabecalho;
+  const setOpen = useCallback(
+    (abrir: boolean) => setAberto(abrir ? "idioma" : null),
+    [setAberto],
+  );
+  const { box, button, andarNaLista } = useLista(open, setOpen);
+  const atual = idiomas[idioma];
+
+  return (
+    <div className="theme-menu" ref={box}>
+      <button
+        ref={button}
+        type="button"
+        className="header-button idioma-button"
+        aria-label={`${t.idioma}: ${atual.nome} (${atual.sigla})`}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        {atual.sigla}
+      </button>
+      {open && (
+        <div
+          className="theme-list"
+          role="menu"
+          aria-label={t.idioma}
+          onKeyDown={andarNaLista}
+        >
+          {listaDeIdiomas.map((id) => (
+            <a
+              key={id}
+              // Página ainda sem tradução: vai para o início daquele idioma
+              href={caminhos[id] ?? inicio[id]}
+              lang={idiomas[id].lang}
+              hrefLang={idiomas[id].lang}
+              role="menuitemradio"
+              aria-checked={id === idioma}
+              tabIndex={-1}
+            >
+              {idiomas[id].nome}
+              {id === idioma && <Check size={15} className="theme-check" />}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 // Diz qual seção está na tela, para o menu marcar o item certo
 function useActiveSection(home: boolean, secao: string | null) {
-  const [active, setActive] = useState(sections[0].id);
+  const [active, setActive] = useState<string>(sections[0].id);
 
   useEffect(() => {
     if (!home) return;
@@ -127,11 +201,16 @@ function useActiveSection(home: boolean, secao: string | null) {
 }
 
 export function SiteHeader({
+  idioma,
+  caminhos,
   theme,
   setTheme,
   home = true,
   secao = "discoveries",
 }: {
+  idioma: Idioma;
+  /** Esta mesma página nos idiomas em que ela existe. */
+  caminhos: Caminhos;
   theme: Theme;
   setTheme: (theme: Theme) => void;
   /** Fora da página inicial, os links do menu voltam para ela. */
@@ -140,6 +219,8 @@ export function SiteHeader({
   secao?: string | null;
 }) {
   const [aberto, setAberto] = useState<Aberto>(null);
+  const t = textos[idioma].cabecalho;
+  const base = home ? "" : inicio[idioma];
   const menuOpen = aberto === "menu";
   const activeSection = useActiveSection(home, secao);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -175,13 +256,13 @@ export function SiteHeader({
       }}
     >
       <div className="nav-shell">
-        <Brand home={home} />
+        <Brand idioma={idioma} home={home} />
 
         <button
           ref={menuButton}
           type="button"
           className="header-button mobile-menu-button"
-          aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+          aria-label={menuOpen ? t.fecharMenu : t.abrirMenu}
           aria-expanded={menuOpen}
           onClick={() => setAberto(menuOpen ? null : "menu")}
         >
@@ -190,19 +271,19 @@ export function SiteHeader({
 
         <nav
           className={menuOpen ? "main-nav open" : "main-nav"}
-          aria-label="Navegação principal"
+          aria-label={t.navegacao}
         >
-          {sections.map(({ id, label }) => (
+          {sections.map(({ id }) => (
             <a
               key={id}
-              href={home ? `#${id}` : `/#${id}`}
+              href={`${base}#${id}`}
               onClick={() => setAberto(null)}
               className={id === activeSection ? "nav-active" : undefined}
               aria-current={
                 home && id === activeSection ? "location" : undefined
               }
             >
-              {label}
+              {t[id]}
             </a>
           ))}
           <a
@@ -213,20 +294,27 @@ export function SiteHeader({
             className="flex items-center gap-1.5 text-[#38bdf8] hover:text-[#38bdf8]/80 transition-colors"
           >
             <BriefcaseBusiness size={14} />
-            Portfólio
+            {t.portfolio}
             <ArrowUpRight size={12} className="opacity-70" />
           </a>
         </nav>
 
         <div className="nav-actions">
+          <IdiomaControl
+            idioma={idioma}
+            caminhos={caminhos}
+            open={aberto === "idioma"}
+            setAberto={setAberto}
+          />
           <ThemeControl
+            idioma={idioma}
             theme={theme}
             setTheme={setTheme}
             open={aberto === "tema"}
             setAberto={setAberto}
           />
-          <a className="nav-cta" href={home ? "#discoveries" : "/#discoveries"}>
-            Explorar ferramentas <ArrowUpRight size={14} />
+          <a className="nav-cta" href={`${base}#discoveries`}>
+            {t.explorar} <ArrowUpRight size={14} />
           </a>
         </div>
       </div>

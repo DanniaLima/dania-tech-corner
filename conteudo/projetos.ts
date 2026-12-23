@@ -1,6 +1,8 @@
+import type { Idioma } from "@/lib/idiomas";
+import { projetos as projetosIt } from "./projetos.it";
 import type { Projeto } from "./tipos";
 
-export const projetos: Record<string, Projeto> = {
+const projetosPt: Record<string, Projeto> = {
   taskboard: {
     nome: "TaskBoard",
     imagem: "/fichas/taskboard.webp",
@@ -77,4 +79,10 @@ export const projetos: Record<string, Projeto> = {
     ],
     links: [],
   },
+};
+
+// Projeto ainda sem tradução aparece em português
+export const projetos: Record<Idioma, Record<string, Projeto>> = {
+  pt: projetosPt,
+  it: { ...projetosPt, ...projetosIt },
 };

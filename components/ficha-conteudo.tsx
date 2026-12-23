@@ -6,6 +6,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { projetos } from "@/conteudo/projetos";
+import { textos } from "@/conteudo/textos";
 import type {
   Ficha,
   Imagem,
@@ -14,6 +15,7 @@ import type {
   Texto,
   Visual,
 } from "@/conteudo/tipos";
+import { inicio, type Idioma } from "@/lib/idiomas";
 import { Logo } from "./logo";
 
 function externo(url: string) {
@@ -40,6 +42,7 @@ function Corrido({ texto }: { texto: Texto }) {
   );
 }
 
+// Só aparece na prévia, para a Dannia: não precisa de tradução
 function Etiqueta({ de }: { de: Opiniao }) {
   return de.aConfirmar ? <span className="confirmar">a confirmar</span> : null;
 }
@@ -128,12 +131,16 @@ function VisualDaDescoberta({ visual }: { visual: Visual }) {
 
 function Descobertas({
   itens,
+  idioma,
 }: {
+  idioma: Idioma;
   itens: NonNullable<ProjetoNaFicha["descobertas"]>;
 }) {
   return (
     <div className="descobertas">
-      <h2 className="ficha-h2 descobertas-titulo">O que descobri</h2>
+      <h2 className="ficha-h2 descobertas-titulo">
+        {textos[idioma].ficha.descobri}
+      </h2>
       {itens.map((d) => (
         <article
           key={d.titulo}
@@ -155,11 +162,14 @@ function Descobertas({
 function CartaoProjeto({
   item,
   largo,
+  idioma,
 }: {
+  idioma: Idioma;
   item: ProjetoNaFicha;
   largo: boolean;
 }) {
-  const projeto = projetos[item.projeto];
+  const t = textos[idioma].ficha;
+  const projeto = projetos[idioma][item.projeto];
   const { travei, aprendi } = item;
   const classes = ["tool-card lab-projeto"];
   if (largo) classes.push("lab-largo");
@@ -210,7 +220,7 @@ function CartaoProjeto({
           {travei && (
             <div>
               <h4>
-                Onde travei <Etiqueta de={travei} />
+                {t.travei} <Etiqueta de={travei} />
               </h4>
               <p>
                 <Corrido texto={travei.texto} />
@@ -220,7 +230,7 @@ function CartaoProjeto({
           {aprendi && (
             <div>
               <h4>
-                O que aprendi <Etiqueta de={aprendi} />
+                {t.aprendi} <Etiqueta de={aprendi} />
               </h4>
               <p>
                 <Corrido texto={aprendi.texto} />
@@ -254,13 +264,16 @@ function Tela({ imagem }: { imagem: Imagem }) {
 function Passos({
   passos,
   guiado,
+  idioma,
 }: {
+  idioma: Idioma;
   passos: Ficha["passos"];
   guiado?: boolean;
 }) {
+  const t = textos[idioma].ficha;
   return (
     <section className={`ficha-passos ${guiado ? "passos-guiados" : ""}`}>
-      <span className="section-kicker">PASSO A PASSO</span>
+      <span className="section-kicker">{t.passoAPasso}</span>
       <h2 className="ficha-h2">{passos.titulo}</h2>
       <ol>
         {passos.itens.map((passo) => (
@@ -272,13 +285,12 @@ function Passos({
               </p>
               {passo.aparece && (
                 <p className="passo-nota">
-                  <strong>O que deve aparecer:</strong>{" "}
-                  <Corrido texto={passo.aparece} />
+                  <strong>{t.aparece}</strong> <Corrido texto={passo.aparece} />
                 </p>
               )}
               {passo.erroComum && (
                 <p className="passo-nota passo-erro">
-                  <strong>Erro comum:</strong>{" "}
+                  <strong>{t.erroComum}</strong>{" "}
                   <Corrido texto={passo.erroComum} />
                 </p>
               )}
@@ -290,7 +302,7 @@ function Passos({
                   <pre
                     tabIndex={0}
                     role="region"
-                    aria-label={`Código: ${passo.titulo}`}
+                    aria-label={`${t.codigo}: ${passo.titulo}`}
                   >
                     <code>{passo.codigo}</code>
                   </pre>
@@ -305,7 +317,14 @@ function Passos({
   );
 }
 
-export function FichaConteudo({ ficha }: { ficha: Ficha }) {
+export function FichaConteudo({
+  ficha,
+  idioma,
+}: {
+  ficha: Ficha;
+  idioma: Idioma;
+}) {
+  const t = textos[idioma].ficha;
   const { comparacao, laboratorio, materiais, oQueE, palavras, passos, pecas } =
     ficha;
   const guiado = passos.itens.some((p) => p.aparece || p.imagem || p.codigo);
@@ -317,8 +336,8 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
       <section className="ficha-hero">
         <div className="hero-grid" aria-hidden="true" />
         <div className="ficha-wrap">
-          <a className="ficha-voltar" href="/#discoveries">
-            <ArrowLeft size={15} /> Todas as ferramentas
+          <a className="ficha-voltar" href={`${inicio[idioma]}#discoveries`}>
+            <ArrowLeft size={15} /> {t.todas}
           </a>
           <div className={`ficha-topo ${ficha.capa ? "com-capa" : ""}`}>
             <Logo cor={ficha.cor} marca={ficha.marca} className="ficha-mark" />
@@ -334,14 +353,14 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
                 className={`status ${ficha.status === "Em uso" ? "status-active" : ficha.status === "Testado" ? "status-tested" : "status-research"}`}
               >
                 <span />
-                {ficha.status}
+                {textos[idioma].status[ficha.status]}
               </span>
               <a
                 className="ficha-botao"
                 href={ficha.site}
                 {...externo(ficha.site)}
               >
-                Site oficial <ArrowUpRight size={15} />
+                {textos[idioma].siteOficial} <ArrowUpRight size={15} />
               </a>
             </div>
             {ficha.capa && <Janela {...ficha.capa} capa />}
@@ -352,8 +371,8 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
       <div className="ficha-wrap ficha-corpo">
         {oQueE && (
           <section className="ficha-bloco o-que-e">
-            <span className="section-kicker">EM RESUMO</span>
-            <h2 className="ficha-h2">O que é, em uma frase</h2>
+            <span className="section-kicker">{t.emResumo}</span>
+            <h2 className="ficha-h2">{t.oQueE}</h2>
             <p className="o-que-e-frase">
               <Corrido texto={oQueE.frase} />
             </p>
@@ -362,7 +381,7 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
             </p>
             <div className="quando">
               <div>
-                <h3>Use quando</h3>
+                <h3>{t.usar}</h3>
                 <ul>
                   {oQueE.usar.map((t, i) => (
                     <li key={i}>
@@ -372,7 +391,7 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
                 </ul>
               </div>
               <div>
-                <h3>Melhor não usar quando</h3>
+                <h3>{t.naoUsar}</h3>
                 <ul>
                   {oQueE.naoUsar.map((t, i) => (
                     <li key={i}>
@@ -387,7 +406,7 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
 
         <section className="ficha-veredito">
           <h2>
-            Meu veredito <Etiqueta de={ficha.veredito} />
+            {t.veredito} <Etiqueta de={ficha.veredito} />
           </h2>
           <p>
             <Corrido texto={ficha.veredito.texto} />
@@ -395,11 +414,12 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
         </section>
 
         <section className="ficha-lab">
-          <span className="section-kicker">NO LABORATÓRIO</span>
+          <span className="section-kicker">{t.laboratorio}</span>
           <h2 className="ficha-h2">{laboratorio.titulo}</h2>
           <div className="lab-grade">
             {laboratorio.projetos.map((item) => (
               <CartaoProjeto
+                idioma={idioma}
                 key={item.projeto}
                 item={item}
                 largo={
@@ -411,14 +431,20 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
           </div>
           {laboratorio.projetos.map(
             ({ projeto, descobertas }) =>
-              descobertas && <Descobertas key={projeto} itens={descobertas} />,
+              descobertas && (
+                <Descobertas
+                  key={projeto}
+                  idioma={idioma}
+                  itens={descobertas}
+                />
+              ),
           )}
         </section>
 
         {palavras && (
           <section className="ficha-bloco">
-            <span className="section-kicker">VOCABULÁRIO</span>
-            <h2 className="ficha-h2">Palavras que você vai encontrar</h2>
+            <span className="section-kicker">{t.vocabulario}</span>
+            <h2 className="ficha-h2">{t.palavras}</h2>
             <dl className="palavras">
               {palavras.map(({ termo, texto }) => (
                 <div key={termo}>
@@ -445,7 +471,7 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
                   <div key={peca.titulo}>
                     <dt>
                       {peca.titulo}
-                      {peca.euUso && <span className="eu-uso">Eu uso</span>}
+                      {peca.euUso && <span className="eu-uso">{t.euUso}</span>}
                     </dt>
                     <dd>
                       <Corrido texto={peca.texto} />
@@ -457,11 +483,11 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
           </section>
         )}
 
-        {guiado && <Passos passos={passos} guiado />}
+        {guiado && <Passos idioma={idioma} passos={passos} guiado />}
 
         {comparacao && (
           <section className="ficha-compara">
-            <span className="section-kicker">LADO A LADO</span>
+            <span className="section-kicker">{t.ladoALado}</span>
             <h2 className="ficha-h2">{comparacao.titulo}</h2>
             <p className="compara-intro">
               <Corrido texto={comparacao.introducao.texto} />{" "}
@@ -485,7 +511,7 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
         <div className="ficha-colunas">
           <section>
             <h2>
-              <Check size={18} className="ok" /> Pontos fortes
+              <Check size={18} className="ok" /> {t.pontosFortes}
             </h2>
             <ul>
               {ficha.pontosFortes.map((t, i) => (
@@ -497,7 +523,7 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
           </section>
           <section>
             <h2>
-              <TriangleAlert size={18} className="atencao" /> Atenção
+              <TriangleAlert size={18} className="atencao" /> {t.atencao}
             </h2>
             <ul>
               {ficha.atencao.map((t, i) => (
@@ -509,12 +535,12 @@ export function FichaConteudo({ ficha }: { ficha: Ficha }) {
           </section>
         </div>
 
-        {!guiado && <Passos passos={passos} />}
+        {!guiado && <Passos idioma={idioma} passos={passos} />}
 
         {materiais && (
           <section className="ficha-bloco">
-            <span className="section-kicker">PARA IR ALÉM</span>
-            <h2 className="ficha-h2">Para continuar</h2>
+            <span className="section-kicker">{t.irAlem}</span>
+            <h2 className="ficha-h2">{t.continuar}</h2>
             <ul className="materiais">
               {materiais.map(({ texto, url, nota }) => (
                 <li key={url}>

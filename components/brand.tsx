@@ -1,9 +1,12 @@
-export function Brand({ home }: { home: boolean }) {
+import { textos } from "@/conteudo/textos";
+import { inicio, type Idioma } from "@/lib/idiomas";
+
+export function Brand({ home, idioma }: { home: boolean; idioma: Idioma }) {
   return (
     <a
-      href={home ? "#home" : "/"}
+      href={home ? "#home" : inicio[idioma]}
       className="brand group flex items-center gap-3"
-      aria-label="Dannia Tech Corner — início"
+      aria-label={textos[idioma].cabecalho.marca}
     >
       <div className="scale-[1.3] origin-left transition-transform group-hover:scale-[1.35] mr-1">
         <span className="brand-symbol">
