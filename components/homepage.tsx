@@ -27,6 +27,13 @@ import { MatrixBackground } from "./MatrixBackground"; // Importando o efeito
 
 type Theme = "light" | "dark" | "system";
 
+const sections = [
+  { id: "home", label: "Início" },
+  { id: "categories", label: "Categorias" },
+  { id: "discoveries", label: "Descobertas" },
+  { id: "about", label: "Sobre" },
+];
+
 const categories = [
   {
     name: "Developer Lab",
@@ -328,6 +335,38 @@ function ThemeControl({
   );
 }
 
+// Diz qual seção está na tela, para o menu marcar o item certo
+function useActiveSection() {
+  const [active, setActive] = useState(sections[0].id);
+
+  useEffect(() => {
+    const update = () => {
+      const page = document.documentElement;
+      const atEnd =
+        window.scrollY + window.innerHeight >= page.scrollHeight - 2;
+      const current = atEnd
+        ? sections[sections.length - 1]
+        : sections.findLast(({ id }) => {
+            const top = document
+              .getElementById(id)
+              ?.getBoundingClientRect().top;
+            return top !== undefined && top <= window.innerHeight * 0.4;
+          });
+      setActive(current?.id ?? sections[0].id);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return active;
+}
+
 function ToolCard({ tool }: { tool: (typeof tools)[number] }) {
   return (
     <article className="tool-card">
@@ -354,6 +393,7 @@ export function HomePage() {
   const [theme, setTheme] = useState<Theme>("dark");
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const activeSection = useActiveSection();
 
   useEffect(() => {
     const saved = window.localStorage.getItem("dtc-theme") as Theme | null;
@@ -421,22 +461,17 @@ export function HomePage() {
             className={menuOpen ? "main-nav open" : "main-nav"}
             aria-label="Navegação principal"
           >
-            <a
-              href="#home"
-              onClick={() => setMenuOpen(false)}
-              className="nav-active"
-            >
-              Início
-            </a>
-            <a href="#categories" onClick={() => setMenuOpen(false)}>
-              Categorias
-            </a>
-            <a href="#discoveries" onClick={() => setMenuOpen(false)}>
-              Descobertas
-            </a>
-            <a href="#about" onClick={() => setMenuOpen(false)}>
-              Sobre
-            </a>
+            {sections.map(({ id, label }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={() => setMenuOpen(false)}
+                className={id === activeSection ? "nav-active" : undefined}
+                aria-current={id === activeSection ? "location" : undefined}
+              >
+                {label}
+              </a>
+            ))}
             <a
               href="https://dania-landing-page.vercel.app/"
               target="_blank"
