@@ -1,0 +1,59 @@
+.privacidade-topo h1 {
+  margin: 0;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -0.042em;
+  font-weight: 800;
+}
+.privacidade-topo p {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: var(--t-apoio);
+}
+.privacidade {
+  padding: 44px 0 64px;
+}
+.privacidade > * {
+  max-width: 720px;
+}
+.privacidade h2 {
+  margin: 40px 0 10px;
+  font-size: var(--t-cartao);
+  line-height: 1.3;
+  font-weight: 700;
+}
+.privacidade p,
+.privacidade li {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-texto);
+  line-height: 1.7;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.privacidade p + p,
+.privacidade ul + p,
+.privacidade li + li {
+  margin-top: 12px;
+}
+.privacidade ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+.privacidade strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.privacidade .privacidade-resumo {
+  color: var(--foreground);
+  font-size: var(--t-medio);
+}
+@media (max-width: 700px) {
+  .privacidade {
+    padding: 30px 0 44px;
+  }
+  .privacidade h2 {
+    margin-top: 32px;
+  }
+}

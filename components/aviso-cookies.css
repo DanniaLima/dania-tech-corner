@@ -1,0 +1,98 @@
+/* O aviso vem primeiro no código, para o teclado chegar logo a ele, e fica
+   embaixo na tela. No fim da página ele tem lugar próprio: não tapa o rodapé. */
+body:has(.aviso) {
+  display: flex;
+  flex-direction: column;
+}
+html:has(.aviso) {
+  scroll-padding-bottom: 190px; /* o item com foco não fica atrás dele */
+}
+.aviso {
+  position: sticky;
+  z-index: 15; /* abaixo do cabeçalho e do menu */
+  bottom: 0;
+  order: 1;
+  padding: 0 20px 20px;
+  pointer-events: none;
+  animation: aviso-entra 0.4s ease-out;
+}
+.aviso-caixa {
+  width: min(350px, 100%);
+  margin-left: auto;
+  padding: 16px 18px 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  pointer-events: auto;
+}
+.aviso h2 {
+  margin: 0 0 4px;
+  font-size: var(--t-texto);
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+.aviso p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-apoio);
+  line-height: 1.5;
+}
+.aviso-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-top: 6px;
+}
+.aviso-acoes a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--foreground);
+  font-size: var(--t-apoio);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+.aviso button {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #fff;
+  font-size: var(--t-apoio);
+  font-weight: 700;
+  cursor: pointer;
+}
+.aviso button:hover {
+  filter: brightness(1.1);
+}
+.aviso a:focus-visible,
+.aviso button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@keyframes aviso-entra {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (max-width: 620px) {
+  .aviso {
+    padding: 0 12px 12px;
+  }
+  .aviso-caixa {
+    width: 100%;
+    padding: 12px 14px 8px;
+  }
+  .aviso h2 {
+    display: none; /* fica o texto, que já diz tudo; o título segue no nome da região */
+  }
+  .aviso-acoes {
+    margin-top: 2px;
+  }
+}

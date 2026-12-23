@@ -94,7 +94,7 @@ function ThemeControl({
 }
 
 // Diz qual seção está na tela, para o menu marcar o item certo
-function useActiveSection(home: boolean) {
+function useActiveSection(home: boolean, secao: string | null) {
   const [active, setActive] = useState(sections[0].id);
 
   useEffect(() => {
@@ -123,23 +123,25 @@ function useActiveSection(home: boolean) {
     };
   }, [home]);
 
-  // As fichas fazem parte de Descobertas
-  return home ? active : "discoveries";
+  return home ? active : secao;
 }
 
 export function SiteHeader({
   theme,
   setTheme,
   home = true,
+  secao = "discoveries",
 }: {
   theme: Theme;
   setTheme: (theme: Theme) => void;
   /** Fora da página inicial, os links do menu voltam para ela. */
   home?: boolean;
+  /** Item marcado no menu fora da página inicial. As fichas são Descobertas. */
+  secao?: string | null;
 }) {
   const [aberto, setAberto] = useState<Aberto>(null);
   const menuOpen = aberto === "menu";
-  const activeSection = useActiveSection(home);
+  const activeSection = useActiveSection(home, secao);
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
 

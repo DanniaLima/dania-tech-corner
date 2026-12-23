@@ -1,9 +1,17 @@
-import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
+import { Inter, Manrope } from "next/font/google";
+import { AvisoCookies } from "@/components/aviso-cookies";
+import { Estatisticas } from "@/components/estatisticas";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
+// O Next baixa as fontes na publicação e as entrega pelo próprio site:
+// quem visita não fala com o Google
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dania-tech-corner.vercel.app"),
+  metadataBase: new URL(SITE),
   title: "Dannia Tech Corner — Explore. Learn. Build.",
   description:
     "Um espaço para explorar tecnologias, conhecer ferramentas e encontrar inspiração para o próximo projeto.",
@@ -11,7 +19,7 @@ export const metadata: Metadata = {
     title: "Dannia Tech Corner — Explore. Learn. Build.",
     description:
       "Um espaço para explorar tecnologias, conhecer ferramentas e encontrar inspiração para o próximo projeto.",
-    url: "https://dania-tech-corner.vercel.app",
+    url: SITE,
     siteName: "Dannia Tech Corner",
     locale: "pt_BR",
     type: "website",
@@ -62,13 +70,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html
+      lang="pt-BR"
+      className={`${inter.variable} ${manrope.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="antialiased">
+        <AvisoCookies />
         {children}
-        {process.env.NODE_ENV === "production" && <Analytics />}
+        {process.env.NODE_ENV === "production" && <Estatisticas />}
       </body>
     </html>
   );

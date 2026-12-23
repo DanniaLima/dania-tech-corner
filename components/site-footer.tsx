@@ -8,7 +8,11 @@ export function SiteFooter({ home = true }: { home?: boolean }) {
     <footer className="site-footer">
       <div className="footer-main">
         <Brand home={home} />
-        <p>Explore. Learn. Build.</p>
+        <p>
+          Explore<span className="brand-dot">.</span> Learn
+          <span className="brand-dot">.</span> Build
+          <span className="brand-dot">.</span>
+        </p>
         <div className="footer-links">
           <a href={`${base}#categories`}>Categorias</a>
           <a href={`${base}#discoveries`}>Descobertas</a>
@@ -29,6 +33,7 @@ export function SiteFooter({ home = true }: { home?: boolean }) {
           >
             Benessere <ArrowUpRight size={12} />
           </a>
+          <a href="/privacidade">Privacidade</a>
         </div>
       </div>
       <div className="footer-bottom">
