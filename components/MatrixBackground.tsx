@@ -9,6 +9,9 @@ const LIGHT_TRAIL = 14; // quantos números cada coluna deixa para trás
 const TEXT_START = "max(21px, (100% - 1100px) / 2)";
 const LIGHT_MASK = `linear-gradient(to right, black calc(${TEXT_START} - 90px), rgba(0, 0, 0, 0.3) ${TEXT_START}, rgba(0, 0, 0, 0.3) 44%, rgba(0, 0, 0, 0.75) 50%, transparent 58%)`;
 
+// Versão escura: números fortes no alto e nas bordas, mais fracos atrás do texto
+const DARK_MASK = `linear-gradient(to bottom, black, transparent 14%), linear-gradient(to right, black calc(${TEXT_START} - 90px), rgba(0, 0, 0, 0.5) ${TEXT_START}, rgba(0, 0, 0, 0.5) 44%, rgba(0, 0, 0, 0.8) 50%, transparent 62%)`;
+
 function startLightEffect(
   canvas: HTMLCanvasElement,
   ctx: CanvasRenderingContext2D,
@@ -105,10 +108,10 @@ export function MatrixBackground({
     const drops = Array(Math.floor(columns)).fill(1);
 
     const draw = () => {
-      ctx.fillStyle = "rgba(11, 16, 32, 0.15)"; // Rastro mais suave
+      ctx.fillStyle = "rgba(0, 0, 0, 0.15)"; // Rastro mais suave, sem tingir o fundo
       ctx.fillRect(0, 0, width, height);
 
-      ctx.fillStyle = "rgba(56, 189, 248, 0.10)"; // Letras MUITO mais transparentes
+      ctx.fillStyle = "rgba(56, 189, 248, 0.2)"; // Letras transparentes
       ctx.font = `${fontSize}px monospace`;
 
       for (let i = 0; i < drops.length; i++) {
@@ -151,7 +154,8 @@ export function MatrixBackground({
     <canvas
       ref={canvasRef}
       // AQUI ESTÁ A MÁGICA: A máscara faz o efeito sumir na direita (onde está o gráfico)
-      className="absolute inset-0 w-full h-full pointer-events-none mix-blend-screen mask-[linear-gradient(to_right,black_20%,transparent_60%)]"
+      className="absolute inset-0 w-full h-full pointer-events-none mix-blend-screen"
+      style={{ maskImage: DARK_MASK, WebkitMaskImage: DARK_MASK }}
       aria-hidden="true"
     />
   );

@@ -12,23 +12,24 @@
 }
 
 :root {
-  --background: #0b1020;
-  --foreground: #f1f5f9;
-  --surface: #111a2e;
-  --surface-raised: #1b2942;
-  --muted: #94a3b8;
+  /* Mesma família do portfólio e da bio */
+  --background: #090b10;
+  --foreground: #f3f4f6;
+  --surface: #111727;
+  --surface-raised: #1a2238;
+  --muted: #9ca3af;
   --accent: #4f7cff;
   --cyan: #38bdf8;
   --mint: #6ee7b7; /* Ponto da marca, o mesmo do favicon DL */
-  --border: rgba(148, 163, 184, 0.14);
-  --header: rgba(11, 16, 32, 0.85);
+  --border: rgba(160, 180, 255, 0.12);
+  --header: rgba(9, 11, 16, 0.85);
   --hero-glow: rgba(79, 124, 255, 0.15);
   --card-shadow:
     0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
   --card-shadow-hover:
     0 25px 35px -5px rgba(0, 0, 0, 0.5),
     0 10px 15px -6px rgba(79, 124, 255, 0.2);
-  --card-line: rgba(255, 255, 255, 0.07);
+  --card-line: rgba(160, 180, 255, 0.1);
   --card-lift: 0 10px 30px rgba(79, 124, 255, 0.14);
   color-scheme: dark;
 }
@@ -240,6 +241,7 @@ select {
 .nav-cta::before,
 .hero-search::before,
 .orbit-node::before,
+.art-center::before,
 .category-card::before,
 .tool-card::before {
   content: "";
@@ -257,6 +259,7 @@ select {
   transition: opacity 0.3s;
   pointer-events: none;
 }
+.art-center::before, /* sempre visível */
 .nav-cta:hover::before,
 .nav-cta:focus-visible::before,
 .hero-search:hover::before,
@@ -1391,7 +1394,35 @@ select {
   opacity: 0.95; /* Quase 100% opaco no centro */
 }
 
-/* Deixar as linhas dos círculos e dos quadradinhos mais visíveis no escuro */
-:root {
-  --border: rgba(148, 163, 184, 0.25);
+/* ESCURO: brilho azul no alto e anéis como em volta da foto da bio */
+:root:not([data-theme="light"]) {
+  .hero {
+    background:
+      radial-gradient(
+        70% 36rem at 50% -5rem,
+        rgba(79, 124, 255, 0.17),
+        transparent 70%
+      ),
+      var(--background);
+  }
+  .hero-grid {
+    opacity: 0.35;
+  }
+  .orbit-one {
+    border-color: rgba(79, 124, 255, 0.3);
+  }
+  .orbit-two {
+    border: 2px dashed rgba(110, 231, 183, 0.5);
+    opacity: 1;
+  }
+  /* O ciano fica nos rótulos e no logo */
+  .node-one,
+  .art-cross,
+  .note-avatars i {
+    color: var(--accent);
+  }
+  .live-dot {
+    background: var(--mint);
+    box-shadow: none;
+  }
 }
