@@ -1,4 +1,5 @@
 import type { Idioma } from "@/lib/idiomas";
+import { catalogoEn } from "./en";
 import { catalogoIt } from "./it";
 import { ferramentas, type Ferramenta, type TextoDaFerramenta } from "./pt";
 
@@ -14,4 +15,5 @@ function traduzir(textos: Record<string, TextoDaFerramenta>): Ferramenta[] {
 export const catalogo: Record<Idioma, Ferramenta[]> = {
   pt: ferramentas,
   it: traduzir(catalogoIt),
+  en: traduzir(catalogoEn),
 };

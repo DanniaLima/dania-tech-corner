@@ -28,6 +28,14 @@ export function useLista(open: boolean, setOpen: (open: boolean) => void) {
   const andarNaLista = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Escape") return fechar();
     if (event.key === "Tab") return setOpen(false);
+    // Nos idiomas as opções são links, e link não aceita a barra de espaço
+    if (
+      event.key === " " &&
+      document.activeElement instanceof HTMLAnchorElement
+    ) {
+      event.preventDefault();
+      return document.activeElement.click();
+    }
     const opcoes = [
       ...event.currentTarget.querySelectorAll<HTMLElement>(
         '[role="menuitemradio"]',

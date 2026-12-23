@@ -1,4 +1,5 @@
 import type { Idioma } from "@/lib/idiomas";
+import { projetos as projetosEn } from "./projetos.en";
 import { projetos as projetosIt } from "./projetos.it";
 import type { Projeto } from "./tipos";
 
@@ -85,4 +86,5 @@ const projetosPt: Record<string, Projeto> = {
 export const projetos: Record<Idioma, Record<string, Projeto>> = {
   pt: projetosPt,
   it: { ...projetosPt, ...projetosIt },
+  en: { ...projetosPt, ...projetosEn },
 };

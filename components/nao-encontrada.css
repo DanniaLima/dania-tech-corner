@@ -1,6 +1,7 @@
 .nao-encontrada {
   min-height: calc(100dvh - 73px); /* a tela, menos o cabeçalho */
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
 }
 .nao-encontrada h1 {

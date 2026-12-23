@@ -5,6 +5,10 @@ import {
   type Idioma,
 } from "@/lib/idiomas";
 import type { Ficha } from "../tipos";
+import { netlify as netlifyEn } from "./en/netlify";
+import { supabase as supabaseEn } from "./en/supabase";
+import { vercel as vercelEn } from "./en/vercel";
+import { wordpress as wordpressEn } from "./en/wordpress";
 import { netlify as netlifyIt } from "./it/netlify";
 import { supabase as supabaseIt } from "./it/supabase";
 import { vercel as vercelIt } from "./it/vercel";
@@ -19,6 +23,7 @@ import { wordpress } from "./wordpress";
 const fichas: Record<Idioma, Ficha[]> = {
   pt: [vercel, netlify, wordpress, supabase],
   it: [vercelIt, netlifyIt, wordpressIt, supabaseIt],
+  en: [vercelEn, netlifyEn, wordpressEn, supabaseEn],
 };
 
 export function fichasAprovadas(idioma: Idioma) {

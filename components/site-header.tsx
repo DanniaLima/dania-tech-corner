@@ -19,6 +19,7 @@ import {
   type Caminhos,
   type Idioma,
 } from "@/lib/idiomas";
+import { Bandeira } from "./bandeira";
 import { Brand } from "./brand";
 import { useLista } from "./use-lista";
 import type { Theme } from "./use-theme";
@@ -157,6 +158,7 @@ function IdiomaControl({
               aria-checked={id === idioma}
               tabIndex={-1}
             >
+              <Bandeira idioma={id} />
               {idiomas[id].nome}
               {id === idioma && <Check size={15} className="theme-check" />}
             </a>
