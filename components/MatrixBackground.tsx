@@ -12,6 +12,27 @@ const LIGHT_MASK = `linear-gradient(to right, black calc(${TEXT_START} - 90px), 
 // Versão escura: números fortes no alto e nas bordas, mais fracos atrás do texto
 const DARK_MASK = `linear-gradient(to bottom, black, transparent 14%), linear-gradient(to right, black calc(${TEXT_START} - 90px), rgba(0, 0, 0, 0.5) ${TEXT_START}, rgba(0, 0, 0, 0.5) 44%, rgba(0, 0, 0, 0.8) 50%, transparent 62%)`;
 
+// No celular o globals.css define --numbers-mask, porque o texto ocupa a largura toda
+const LIGHT_MASK_STYLE = `var(--numbers-mask, ${LIGHT_MASK})`;
+const DARK_MASK_STYLE = `var(--numbers-mask, ${DARK_MASK})`;
+
+// Avisa só quando o tamanho muda de verdade. O "resize" da janela também
+// dispara quando a barra do navegador do celular some, e apagava os números.
+function watchSize(canvas: HTMLCanvasElement, onChange: () => void) {
+  const parent = canvas.parentElement;
+  if (!parent) return () => {};
+
+  const observer = new ResizeObserver(() => {
+    if (
+      parent.clientWidth !== canvas.width ||
+      parent.clientHeight !== canvas.height
+    )
+      onChange();
+  });
+  observer.observe(parent);
+  return () => observer.disconnect();
+}
+
 function startLightEffect(
   canvas: HTMLCanvasElement,
   ctx: CanvasRenderingContext2D,
@@ -62,7 +83,7 @@ function startLightEffect(
   };
 
   setup();
-  window.addEventListener("resize", setup);
+  const stopWatching = watchSize(canvas, setup);
 
   // Quem pede menos movimento no sistema vê os números parados
   const reduceMotion = window.matchMedia(
@@ -72,7 +93,7 @@ function startLightEffect(
 
   return () => {
     clearInterval(interval);
-    window.removeEventListener("resize", setup);
+    stopWatching();
   };
 }
 
@@ -127,15 +148,16 @@ export function MatrixBackground({
 
     const interval = setInterval(draw, 60); // Um pouco mais lento
 
-    const handleResize = () => {
+    const stopWatching = watchSize(canvas, () => {
       width = canvas.width = parent?.clientWidth || window.innerWidth;
       height = canvas.height = parent?.clientHeight || window.innerHeight;
-    };
-    window.addEventListener("resize", handleResize);
+      // Ao girar o celular, cria as colunas que faltam
+      while (drops.length < Math.floor(width / fontSize)) drops.push(1);
+    });
 
     return () => {
       clearInterval(interval);
-      window.removeEventListener("resize", handleResize);
+      stopWatching();
     };
   }, [isDark]);
 
@@ -144,7 +166,10 @@ export function MatrixBackground({
       <canvas
         ref={canvasRef}
         className="absolute inset-0 w-full h-full pointer-events-none"
-        style={{ maskImage: LIGHT_MASK, WebkitMaskImage: LIGHT_MASK }}
+        style={{
+          maskImage: LIGHT_MASK_STYLE,
+          WebkitMaskImage: LIGHT_MASK_STYLE,
+        }}
         aria-hidden="true"
       />
     );
@@ -155,7 +180,7 @@ export function MatrixBackground({
       ref={canvasRef}
       // AQUI ESTÁ A MÁGICA: A máscara faz o efeito sumir na direita (onde está o gráfico)
       className="absolute inset-0 w-full h-full pointer-events-none mix-blend-screen"
-      style={{ maskImage: DARK_MASK, WebkitMaskImage: DARK_MASK }}
+      style={{ maskImage: DARK_MASK_STYLE, WebkitMaskImage: DARK_MASK_STYLE }}
       aria-hidden="true"
     />
   );

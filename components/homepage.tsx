@@ -304,13 +304,14 @@ function ThemeControl({
 }) {
   return (
     <div
-      className="flex items-center bg-foreground/5 rounded-full p-1 border border-border"
+      className="theme-switch flex items-center bg-foreground/5 rounded-full p-1 border border-border"
       aria-label="Selecionar tema"
     >
       <button
         onClick={() => setTheme("light")}
         className={`p-1.5 rounded-full transition-all duration-300 ${theme === "light" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}
         aria-label="Tema Claro"
+        aria-pressed={theme === "light"}
         title="Claro"
       >
         <Sun size={15} />
@@ -319,6 +320,7 @@ function ThemeControl({
         onClick={() => setTheme("system")}
         className={`p-1.5 rounded-full transition-all duration-300 ${theme === "system" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}
         aria-label="Tema do Sistema"
+        aria-pressed={theme === "system"}
         title="Sistema"
       >
         <Cpu size={15} />
@@ -327,6 +329,7 @@ function ThemeControl({
         onClick={() => setTheme("dark")}
         className={`p-1.5 rounded-full transition-all duration-300 ${theme === "dark" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}
         aria-label="Tema Escuro"
+        aria-pressed={theme === "dark"}
         title="Escuro"
       >
         <Moon size={15} />
@@ -365,6 +368,38 @@ function useActiveSection() {
   }, []);
 
   return active;
+}
+
+// No toque não existe passar o mouse: o contorno acende no cartão que
+// está no meio da tela. No computador, nada muda.
+function useCenteredCard(cards: unknown) {
+  useEffect(() => {
+    const touch = window.matchMedia(
+      "(max-width: 1100px), (hover: none), (pointer: coarse)",
+    );
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach(({ target, isIntersecting }) =>
+          target.classList.toggle("is-centered", isIntersecting),
+        ),
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    const update = () => {
+      const all = document.querySelectorAll(".category-card, .tool-card");
+      observer.disconnect();
+      all.forEach((card) => {
+        card.classList.remove("is-centered");
+        if (touch.matches) observer.observe(card);
+      });
+    };
+
+    update();
+    touch.addEventListener("change", update);
+    return () => {
+      touch.removeEventListener("change", update);
+      observer.disconnect();
+    };
+  }, [cards]);
 }
 
 function ToolCard({ tool }: { tool: (typeof tools)[number] }) {
@@ -419,10 +454,16 @@ export function HomePage() {
       ),
     [query],
   );
+  useCenteredCard(results);
 
   return (
     <main>
-      <header className="site-header">
+      <header
+        className="site-header"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setMenuOpen(false);
+        }}
+      >
         <div className="nav-shell">
           <a
             href="#home"
@@ -622,28 +663,26 @@ export function HomePage() {
           </div>
         </Reveal>
         <div className="category-grid">
-          {categories.map(
-            ({ name, detail, icon: Icon, tone }, index) => (
-              <Reveal key={name} delay={index * 100}>
-                <a
-                  className="category-card h-full block"
-                  href="#discoveries"
-                  onClick={() => setQuery("")}
-                >
-                  <div className={`category-icon ${tone}`}>
-                    <Icon size={19} strokeWidth={1.7} />
-                  </div>
-                  <span className="category-index">0{index + 1}</span>
-                  <h3>{name}</h3>
-                  <p>{detail}</p>
-                  <div className="category-footer">
-                    <span>{categoryCount(name)}</span>
-                    <ArrowUpRight size={15} />
-                  </div>
-                </a>
-              </Reveal>
-            ),
-          )}
+          {categories.map(({ name, detail, icon: Icon, tone }, index) => (
+            <Reveal key={name} delay={index * 100}>
+              <a
+                className="category-card h-full block"
+                href="#discoveries"
+                onClick={() => setQuery("")}
+              >
+                <div className={`category-icon ${tone}`}>
+                  <Icon size={19} strokeWidth={1.7} />
+                </div>
+                <span className="category-index">0{index + 1}</span>
+                <h3>{name}</h3>
+                <p>{detail}</p>
+                <div className="category-footer">
+                  <span>{categoryCount(name)}</span>
+                  <ArrowUpRight size={15} />
+                </div>
+              </a>
+            </Reveal>
+          ))}
         </div>
       </section>
 

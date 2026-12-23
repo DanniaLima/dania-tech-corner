@@ -267,7 +267,10 @@ select {
 .orbit-node:hover::before,
 .category-card:hover::before,
 .category-card:focus-visible::before,
-.tool-card:hover::before {
+.tool-card:hover::before,
+.tool-card:active::before,
+.category-card.is-centered::before,
+.tool-card.is-centered::before {
   opacity: 1;
 }
 
@@ -1091,8 +1094,8 @@ select {
   .mobile-menu-button {
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     margin-left: auto;
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -1106,6 +1109,8 @@ select {
     left: 0;
     right: 0;
     height: auto;
+    max-height: calc(100dvh - 71px);
+    overflow-y: auto;
     padding: 14px 22px 18px;
     flex-direction: column;
     align-items: stretch;
@@ -1125,14 +1130,85 @@ select {
   .main-nav a:last-child {
     border-bottom: none;
   }
+  /* No menu aberto, a linha em degradê ocupa a divisória do item atual */
   .main-nav a::after {
-    display: none;
+    bottom: -1px;
+    background: linear-gradient(
+      90deg,
+      var(--accent),
+      var(--mint) 45%,
+      transparent
+    );
+    transform-origin: left;
   }
   .nav-actions {
     margin-left: 0;
   }
   .nav-cta {
     display: none;
+  }
+
+  /* Área de toque perto de 44px, sem aumentar o desenho */
+  .theme-switch button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(32px, 10vw, 44px);
+    height: 34px;
+  }
+  .theme-switch button::after {
+    content: "";
+    position: absolute;
+    inset: -5px 0;
+  }
+  .brand,
+  .text-link,
+  .footer-links a,
+  .footer-bottom a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .hero-search button {
+    width: 44px;
+    height: 44px;
+  }
+  .hero-search input {
+    height: 100%;
+    font-size: 16px; /* menos que isto, o iPhone dá zoom ao tocar */
+    text-overflow: ellipsis;
+  }
+  .scroll-cue {
+    bottom: 6px;
+    min-height: 44px;
+  }
+  .manifesto-link {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -12px -12px 0 0;
+  }
+
+  /* Textos pequenos demais para ler no toque */
+  .eyebrow,
+  .section-kicker {
+    font-size: 11px;
+    letter-spacing: 1.3px;
+  }
+  .catalog-footnote,
+  .footer-links a,
+  .footer-main > p,
+  .footer-bottom {
+    font-size: 13px;
+  }
+  .hero-note,
+  .catalog-count {
+    font-size: 12px;
+  }
+  .manifesto p {
+    font-size: 15px;
+    line-height: 1.7;
   }
 }
 @media (max-width: 850px) {
@@ -1172,42 +1248,49 @@ select {
 @media (max-width: 620px) {
   .nav-shell {
     height: 64px;
+    gap: 8px;
   }
   .brand-name {
     font-size: 14px;
   }
   .main-nav {
     top: 63px;
+    max-height: calc(100dvh - 63px);
   }
   .theme-control select {
     width: 65px;
   }
   .hero {
     min-height: auto;
+    /* Fracos atrás do texto, fortes no alto e em volta do círculo */
+    --numbers-mask: linear-gradient(
+      to bottom,
+      black,
+      rgba(0, 0, 0, 0.4) 12%,
+      rgba(0, 0, 0, 0.4) 52%,
+      black 64%
+    );
   }
   .hero-inner {
     width: calc(100% - 42px);
     min-height: 0;
     padding: 65px 0 43px;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .hero-copy {
     padding: 0;
   }
   .hero h1 {
-    font-size: clamp(42px, 11vw, 58px);
-    letter-spacing: -2.5px;
+    font-size: clamp(35px, 11vw, 58px);
+    letter-spacing: -0.058em;
   }
   .hero-description {
     max-width: 380px;
-    font-size: 14px;
+    font-size: 15px;
   }
   .hero-search {
     height: 54px;
     gap: 9px;
-  }
-  .hero-search input {
-    font-size: 12px;
   }
   .hero-art {
     width: min(360px, 100%);
@@ -1263,8 +1346,14 @@ select {
   }
   .manifesto-inner {
     width: calc(100% - 42px);
-    grid-template-columns: 44px 1fr 20px;
-    gap: 14px;
+    grid-template-columns: 1fr auto;
+    gap: 20px 14px;
+  }
+  .manifesto-inner > div:nth-child(2) {
+    grid-area: 2 / 1 / auto / -1; /* o texto usa a largura toda */
+  }
+  .manifesto-link {
+    margin-top: -2px;
   }
   .manifesto-symbol {
     width: 40px;
@@ -1288,11 +1377,8 @@ select {
   .footer-links {
     width: 100%;
     flex-wrap: wrap;
-    margin: 8px 0 0;
-    gap: 18px;
-  }
-  .footer-links a {
-    font-size: 10px;
+    margin: 4px 0 0;
+    gap: 0 22px;
   }
   .footer-bottom {
     gap: 8px;
