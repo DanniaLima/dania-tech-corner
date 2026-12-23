@@ -79,31 +79,31 @@ const tools = [
     color: "vercel",
     mark: "▲",
     status: "Em uso",
-    description: "Plataforma para criar, publicar e escalar aplicações web.",
+    description: "Publica sites e aplicações web direto do GitHub.",
   },
   {
     name: "Supabase",
     busca:
-      "banco de dados database sql postgresql postgres tabela login autenticação auth backend api grátis",
+      "banco de dados database sql postgresql postgres tabela login autenticação auth backend api grátis plataforma",
     url: "/tools/supabase",
     type: "Backend",
     category: "Web & Infrastructure",
     color: "supabase",
     mark: "S",
     status: "Em uso",
-    description: "Plataforma de desenvolvimento com banco de dados Postgres.",
+    description: "Um banco de dados na nuvem, já com painel e login prontos.",
   },
   {
     name: "WordPress",
     busca:
-      "blog criar site plugin plugins tema temas elementor cms sem código no code loja página",
+      "blog criar site plugin plugins tema temas elementor cms sem código no code loja página plataforma",
     url: "/tools/wordpress",
     type: "Publicação web",
     category: "WordPress Hub",
     color: "wordpress",
     mark: "W",
     status: "Testado",
-    description: "Plataforma de publicação para sites e experiências digitais.",
+    description: "Para montar um site e editar textos e imagens por um painel.",
   },
   {
     name: "Netlify",
@@ -115,7 +115,7 @@ const tools = [
     color: "netlify",
     mark: "N",
     status: "Em uso",
-    description: "Plataforma para construir e publicar experiências web.",
+    description: "Põe o site no ar e guarda as mensagens do formulário.",
   },
   {
     name: "IntelliJ IDEA",
@@ -127,69 +127,68 @@ const tools = [
     color: "intellij",
     mark: "IJ",
     status: "Em uso",
-    description:
-      "Ambiente de desenvolvimento integrado para Java e outras linguagens.",
+    description: "Editor de código completo, feito para Java e Kotlin.",
   },
   {
     name: "Spring Boot",
-    busca: "java backend api servidor server programar programação código code",
+    busca:
+      "java backend api servidor server programar programação código code aplicação aplicações",
     url: "https://spring.io/projects/spring-boot",
     type: "Framework",
     category: "Developer Lab",
     color: "spring",
     mark: "S",
     status: "Em uso",
-    description: "Framework para criar aplicações Java prontas para produção.",
+    description: "Para criar o backend em Java com menos configuração.",
   },
   {
     name: "Bolt.new",
     busca:
-      "inteligência artificial sem código no code criar site criar app aplicativo prompt gerar código",
+      "inteligência artificial sem código no code criar site criar app aplicativo prompt gerar código aplicação aplicações",
     url: "https://bolt.new/",
     type: "AI builder",
     category: "AI Universe",
     color: "bolt",
     mark: "ϟ",
     status: "Testado",
-    description:
-      "Crie e execute aplicações web a partir de instruções em linguagem natural.",
+    description: "Você descreve o que quer, e a IA monta o app no navegador.",
   },
   {
     name: "Lovable",
     busca:
-      "inteligência artificial sem código no code criar site criar app aplicativo prompt gerar código",
+      "inteligência artificial sem código no code criar site criar app aplicativo prompt gerar código aplicação aplicações",
     url: "https://lovable.dev/",
     type: "AI builder",
     category: "AI Universe",
     color: "lovable",
     mark: "L",
     status: "Testado",
-    description: "Transforma ideias em aplicações web com ajuda de IA.",
+    description: "Você conversa com a IA, e ela cria o site ou o aplicativo.",
   },
   {
     name: "Midjourney",
     busca:
-      "imagem imagens image gerar imagem desenho ilustração arte foto criar imagem prompt",
+      "imagem imagens image gerar imagem desenho ilustração arte foto criar imagem prompt inteligência artificial",
     url: "https://www.midjourney.com/",
     type: "Imagem",
     category: "Creative Studio",
     color: "midjourney",
     mark: "M",
     status: "Testado",
-    description:
-      "Ferramenta de geração de imagens por inteligência artificial.",
+    description: "Cria imagens a partir do que você escreve.",
   },
   {
     name: "Canva",
     busca:
-      "imagem imagens image logo post redes sociais instagram apresentação slides cartaz arte modelo template criar imagem",
+      "imagem imagens image logo post redes sociais instagram apresentação slides cartaz arte modelo template criar imagem plataforma",
     url: "https://www.canva.com/",
     type: "Design",
     category: "Creative Studio",
     color: "canva",
     mark: "C",
     status: "Testado",
-    description: "Plataforma de design para criar conteúdos visuais.",
+    description:
+      "Para fazer posts, apresentações e cartazes com modelos prontos.",
   },
   {
     name: "Flexbox Froggy",
@@ -201,7 +200,8 @@ const tools = [
     color: "froggy",
     mark: "F",
     status: "Testado",
-    description: "Jogo interativo para aprender CSS Flexbox.",
+    description:
+      "Um jogo de levar sapos até as folhas para aprender CSS Flexbox.",
   },
   {
     name: "Runway",
@@ -213,7 +213,7 @@ const tools = [
     color: "runway",
     mark: "R",
     status: "Testado",
-    description: "Ferramentas criativas para geração e edição de vídeo.",
+    description: "Cria e edita vídeos com inteligência artificial.",
   },
 ];
 
