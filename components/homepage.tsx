@@ -937,18 +937,30 @@ export function HomePage() {
                 <span>É o que você pode criar com ela.</span>
               </h2>
               <p>
-                Dannia Tech Corner é um espaço independente para descobrir,
-                experimentar e aprender sobre as ferramentas que estão moldando
-                o mundo digital.
+                Sou a Dannia Lima, brasileira na Itália e desenvolvedora web
+                júnior, em formação contínua. Quando decidi entrar nessa área,
+                senti falta de uma base sólida. Tive que buscar cada coisa em um
+                lugar diferente, e foi difícil. Por isso vou construindo aqui,
+                aos poucos, o meu próprio guia, e compartilho o que vou
+                aprendendo.
               </p>
+              <p>
+                Todo mundo fala de IA, só que também precisamos entender a
+                estrutura por trás do que vemos online. É como uma casa: não dá
+                para levantar as paredes e esperar que ela seja segura sem antes
+                analisar o terreno e a fundação.
+              </p>
+              <a
+                className="text-link manifesto-link"
+                href="https://dannialima.netlify.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Conhecer meu portfólio
+                <span className="sr-only"> (abre em nova aba)</span>
+                <ArrowUpRight size={16} />
+              </a>
             </div>
-            <a
-              href="#home"
-              className="manifesto-link"
-              aria-label="Voltar ao início"
-            >
-              <ArrowUpRight size={20} />
-            </a>
           </div>
         </Reveal>
       </section>

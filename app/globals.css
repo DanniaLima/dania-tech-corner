@@ -1211,7 +1211,7 @@ select {
   width: min(900px, calc(100% - 80px));
   margin: auto;
   display: grid;
-  grid-template-columns: 56px 1fr 40px;
+  grid-template-columns: 56px 1fr;
   align-items: start;
   gap: 24px;
 }
@@ -1235,9 +1235,12 @@ select {
   line-height: 1.25;
   letter-spacing: -0.033em;
   overflow-wrap: break-word;
+  text-wrap: balance;
   font-weight: 800;
 }
 .manifesto h2 span {
+  display: block;
+  text-wrap: balance;
   color: var(--accent);
 }
 .manifesto p {
@@ -1246,16 +1249,13 @@ select {
   color: var(--muted);
   font-size: var(--t-texto);
   line-height: 1.65;
+  text-wrap: pretty;
   font-weight: 400;
 }
 .manifesto-link {
-  justify-self: end;
-  color: var(--muted);
-  transition: all 0.2s;
-}
-.manifesto-link:hover {
-  color: var(--accent);
-  transform: translateX(3px);
+  display: inline-flex;
+  white-space: normal; /* com letra ampliada, quebra em vez de alargar */
+  margin-top: 20px;
 }
 .site-footer {
   width: min(1100px, calc(100% - 80px));
@@ -1367,13 +1367,6 @@ select {
   .scroll-cue {
     bottom: 6px;
     min-height: 44px;
-  }
-  .manifesto-link {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    margin: -12px -12px 0 0;
   }
 }
 /* Abaixo disto o menu não cabe numa linha: vira o botão de menu */
@@ -1569,14 +1562,11 @@ select {
     padding: 50px 0;
   }
   .manifesto-inner {
-    grid-template-columns: 1fr auto;
-    gap: 20px 14px;
-  }
-  .manifesto-inner > div:nth-child(2) {
-    grid-area: 2 / 1 / auto / -1; /* o texto usa a largura toda */
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
   .manifesto-link {
-    margin-top: -2px;
+    margin-top: 12px;
   }
   .manifesto-symbol {
     width: 40px;
