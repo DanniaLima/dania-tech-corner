@@ -119,7 +119,7 @@ export const pt = {
     classificacoes: "As classificações refletem o estágio da minha exploração.",
     // Palavras de ligação não decidem a busca: "banco de dados" = "banco" + "dados"
     ligacao:
-      "a o as os e de da do das dos em na um uma com para por que meu minha como",
+      "a o as os e de da do das dos em na um uma com para por que meu minha como quero queria preciso procuro ferramenta ferramentas programa programas algo",
   },
 
   sobre: {

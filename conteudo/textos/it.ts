@@ -104,10 +104,9 @@ export const it: Textos = {
     sugestoes: ["deploy", "banca dati", "immagini", "senza codice"],
     verTodas: (total) => `Vedi tutti i ${total}`,
     curadoria: "Contenuti in continuo aggiornamento",
-    classificacoes:
-      "Le etichette mostrano a che punto è la mia esplorazione.",
+    classificacoes: "Le etichette mostrano a che punto è la mia esplorazione.",
     ligacao:
-      "a e i o il lo la gli le l un uno una di d del dello della dell dei degli delle da in nel nella su con per che mio mia come al allo alla all",
+      "a e i o il lo la gli le l un uno una di d del dello della dell dei degli delle da in nel nella su con per che mio mia come al allo alla all voglio vorrei devo cerco serve strumento strumenti programma programmi qualcosa",
   },
 
   sobre: {

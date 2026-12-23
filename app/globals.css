@@ -2023,3 +2023,18 @@ select {
     color: var(--accent);
   }
 }
+
+/* Título do início: quem o escreve é o JavaScript. Se ele não carregar em
+   2 segundos, a frase aparece inteira. */
+.titulo-molde {
+  visibility: hidden;
+  animation: titulo-aparece 1ms 2s forwards;
+}
+.titulo-molde.digitando {
+  animation: none;
+}
+@keyframes titulo-aparece {
+  to {
+    visibility: visible;
+  }
+}

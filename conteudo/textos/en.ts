@@ -106,7 +106,7 @@ export const en: Textos = {
     curadoria: "Always being updated",
     classificacoes: "The labels show how far along my exploration is.",
     ligacao:
-      "a an the and or of to in on at by for from with my your i you is are how what",
+      "a an the and or of to in on at by for from with my your i you is are how what want need looking something tool tools",
   },
 
   sobre: {

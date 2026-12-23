@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -79,91 +85,102 @@ function combina(texto: string, busca: string, ligacao: string[]) {
     "$& IA AI",
   );
   const onde = ` ${semAcento(comIa)}`;
-  const palavras = semAcento(busca)
-    .split(/[^a-z0-9.]+/)
-    .filter(Boolean);
+  // Aceita "bolt.new", "c++" e "c#". Outros símbolos só separam as palavras
+  const palavras =
+    semAcento(busca).match(/[a-z0-9]+(?:\.[a-z0-9]+)*(?:\+\+|#)?/g) ?? [];
+  // Só símbolos, como "%": não há o que procurar. Sem busca, aparece tudo
+  if (palavras.length === 0) return busca === "";
   const uteis = palavras.filter((palavra) => !ligacao.includes(palavra));
-  return (uteis.length > 0 ? uteis : palavras).every((palavra) =>
+  // Só "ferramentas", por exemplo, não escolhe nenhuma: aparecem todas
+  return uteis.every((palavra) =>
     // Palavra curta, como "IA" ou "git", só vale no começo de outra
     onde.includes(palavra.length < 4 ? ` ${palavra}` : palavra),
   );
 }
 
+/**
+ * Escreve o título uma vez e deixa a frase na tela. O leitor de tela recebe a
+ * frase inteira desde o começo.
+ */
 function Typewriter({ linhas }: { linhas: string[] }) {
   const fullText = linhas.join("\n");
-  const [currentText, setCurrentText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const typingSpeed = 40;
-  const deletingSpeed = 20;
-  const pause = 1000;
+  // Quantas letras já aparecem. null: a digitação ainda não começou
+  const [letras, setLetras] = useState<number | null>(null);
+  const molde = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
+    // O JavaScript demorou e o globals.css já mostrou o título: fica como está
+    if (
+      molde.current &&
+      getComputedStyle(molde.current).visibility !== "hidden"
+    )
+      return;
     // Quem pede menos movimento já vê o título pronto
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setCurrentText(fullText);
+      setLetras(fullText.length);
       return;
     }
-    let timeout: NodeJS.Timeout;
+    let atual = 0;
+    setLetras(0);
+    const digitar = setInterval(() => {
+      atual++;
+      setLetras(atual);
+      if (atual >= fullText.length) clearInterval(digitar);
+    }, 40);
+    return () => clearInterval(digitar);
+  }, [fullText]);
 
-    const handleType = () => {
-      if (!isDeleting && currentIndex === fullText.length) {
-        timeout = setTimeout(() => setIsDeleting(true), pause);
-      } else if (isDeleting && currentIndex === 0) {
-        setIsDeleting(false);
-        timeout = setTimeout(() => {}, 500);
-      } else {
-        const nextIndex = isDeleting ? currentIndex - 1 : currentIndex + 1;
-        setCurrentIndex(nextIndex);
-        setCurrentText(fullText.substring(0, nextIndex));
-        timeout = setTimeout(
-          handleType,
-          isDeleting ? deletingSpeed : typingSpeed,
-        );
-      }
-    };
-
-    timeout = setTimeout(handleType, 100);
-    return () => clearTimeout(timeout);
-  }, [currentIndex, isDeleting, fullText]);
-
-  const lines = currentText.split("\n");
+  const lines = fullText.slice(0, letras ?? 0).split("\n");
 
   return (
-    <span className="relative block">
-      <span className="invisible flex flex-col pointer-events-none">
-        {linhas.map((linha, index) => (
-          <span
-            key={linha}
-            className={index === 0 ? "text-foreground" : "highlight"}
-          >
-            {linha}
-          </span>
-        ))}
-      </span>
-
-      <span className="absolute inset-0 flex flex-col">
-        {lines.map((line, index) => {
-          const isLastLine = index === lines.length - 1;
-
-          return (
+    <>
+      <span className="sr-only">{linhas.join(" ")}</span>
+      <span className="relative block" aria-hidden="true">
+        {/* Guarda o espaço do título, para a página não pular */}
+        <span
+          ref={molde}
+          className={`titulo-molde flex flex-col pointer-events-none ${letras === null ? "" : "digitando"}`}
+        >
+          {linhas.map((linha, index) => (
             <span
-              key={index}
-              className={`${index === 0 ? "text-foreground" : "highlight"} whitespace-pre-wrap`}
+              key={linha}
+              className={index === 0 ? "text-foreground" : "highlight"}
             >
-              {line}
-              {isLastLine && (
-                <span className="inline-block w-1 h-[1em] bg-[#4f7cff] ml-1 animate-pulse align-middle" />
-              )}
+              {linha}
             </span>
-          );
-        })}
+          ))}
+        </span>
+
+        {letras !== null && (
+          <span className="absolute inset-0 flex flex-col">
+            {lines.map((line, index) => {
+              const isLastLine = index === lines.length - 1;
+
+              return (
+                <span
+                  key={index}
+                  className={`${index === 0 ? "text-foreground" : "highlight"} whitespace-pre-wrap`}
+                >
+                  {line}
+                  {isLastLine && (
+                    <span className="inline-block w-1 h-[1em] bg-[#4f7cff] ml-1 animate-pulse align-middle" />
+                  )}
+                </span>
+              );
+            })}
+          </span>
+        )}
       </span>
-    </span>
+    </>
   );
 }
 
+const semAssinatura = () => () => {};
+
+/**
+ * Faz o conteúdo surgir ao rolar. Ele já vem visível do servidor e só é
+ * escondido aqui, fora da tela: se o JavaScript não carregar, tudo aparece.
+ */
 function Reveal({
   children,
   delay = 0,
@@ -171,30 +188,51 @@ function Reveal({
   children: React.ReactNode;
   delay?: number;
 }) {
-  const [isVisible, setIsVisible] = useState(false);
+  // Verdadeiro só na abertura da página. Um cartão que entra depois, pelo
+  // filtro ou pela busca, já nasce escondido e surge
+  const abrindo = useSyncExternalStore(
+    semAssinatura,
+    () => false,
+    () => true,
+  );
+  const [fase, setFase] = useState<"pronto" | "escondido" | "surgindo">(
+    abrindo ? "pronto" : "escondido",
+  );
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const caixa = ref.current;
+    if (!caixa) return;
+    // O que já está na tela ao abrir não pisca
+    if (
+      caixa.dataset.fase === "pronto" &&
+      caixa.getBoundingClientRect().top < window.innerHeight
+    )
+      return;
+    setFase("escondido");
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setIsVisible(true);
+          setFase("surgindo");
           observer.disconnect();
         }
       },
       { threshold: 0.1 },
     );
 
-    if (ref.current) observer.observe(ref.current);
+    observer.observe(caixa);
     return () => observer.disconnect();
   }, []);
 
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ease-out focus-within:translate-y-0 focus-within:opacity-100 focus-within:delay-0! focus-within:duration-150 ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-      }`}
+      data-fase={fase}
+      className={`focus-within:translate-y-0 focus-within:opacity-100 focus-within:delay-0! focus-within:duration-150 ${
+        fase === "escondido"
+          ? "opacity-0 translate-y-10"
+          : "opacity-100 translate-y-0"
+      } ${fase === "pronto" ? "" : "transition-all duration-700 ease-out"}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
@@ -540,9 +578,13 @@ export function HomePage({
               className="hero-search animate-in fade-in slide-in-from-bottom-8 duration-700 delay-400"
               onSubmit={(event) => {
                 event.preventDefault();
-                document
-                  .getElementById("discoveries")
-                  ?.scrollIntoView({ behavior: "smooth" });
+                // Quem prefere menos movimento vai direto, sem a página deslizar
+                const menosMovimento = window.matchMedia(
+                  "(prefers-reduced-motion: reduce)",
+                ).matches;
+                document.getElementById("discoveries")?.scrollIntoView({
+                  behavior: menosMovimento ? "auto" : "smooth",
+                });
               }}
             >
               <Search size={18} aria-hidden="true" />
