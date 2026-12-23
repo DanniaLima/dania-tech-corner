@@ -1,0 +1,27 @@
+.nao-encontrada {
+  min-height: calc(100dvh - 73px); /* a tela, menos o cabeçalho */
+  display: grid;
+  align-items: center;
+}
+.nao-encontrada h1 {
+  max-width: 640px;
+  margin: 0;
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -0.042em;
+  font-weight: 800;
+}
+.nao-encontrada p {
+  max-width: 460px;
+  margin: 18px 0 28px;
+  color: var(--muted);
+  font-size: var(--t-medio);
+  line-height: 1.65;
+}
+.nao-encontrada-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 24px;
+}
