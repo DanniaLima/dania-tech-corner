@@ -208,8 +208,8 @@ export const supabase: Ficha = {
           "Achar que a tabela sumiu. Confira o schema, que é a pasta onde ela fica. O mais comum é public.",
         imagem: {
           src: "/fichas/supabase/tabela.webp",
-          largura: 517,
-          altura: 316,
+          largura: 585,
+          altura: 315,
           alt: "Tabela de tarefas no Table Editor, com as colunas description, due_date e priority.",
         },
         legenda:

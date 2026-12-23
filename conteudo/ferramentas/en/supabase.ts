@@ -211,8 +211,8 @@ export const supabase: Ficha = {
           "Thinking the table disappeared. Check the schema, which is the folder it’s in. The most common one is public.",
         imagem: {
           src: "/fichas/supabase/tabela.webp",
-          largura: 517,
-          altura: 316,
+          largura: 585,
+          altura: 315,
           alt: "Task table in the Table Editor, with the description, due_date and priority columns.",
         },
         legenda:

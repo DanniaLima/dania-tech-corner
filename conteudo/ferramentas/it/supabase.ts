@@ -212,8 +212,8 @@ export const supabase: Ficha = {
           "Pensare che la tabella sia sparita. Controlla lo schema, cioè la cartella in cui si trova. Il più comune è public.",
         imagem: {
           src: "/fichas/supabase/tabela.webp",
-          largura: 517,
-          altura: 316,
+          largura: 585,
+          altura: 315,
           alt: "Tabella delle attività nel Table Editor, con le colonne description, due_date e priority.",
         },
         legenda:
