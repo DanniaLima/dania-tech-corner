@@ -1,0 +1,49 @@
+# Conferência automática: a cada push na main (e em pull request),
+# o GitHub instala o projeto do zero, monta o site e procura erros de tipo.
+name: Conferência do site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Mostra o botão "Run workflow" na aba Actions, para rodar quando quiser
+  workflow_dispatch:
+
+# Só leitura: a conferência não altera nada no repositório
+permissions:
+  contents: read
+
+# Se chegar um push novo antes de terminar, cancela a conferência antiga
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conferir:
+    name: Montar o site e conferir os tipos
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Preparar o Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar os pacotes
+        run: npm ci
+
+      # Vem antes dos tipos porque cria arquivos que o TypeScript precisa ler
+      - name: Montar o site
+        run: npm run build
+
+      # O build deste projeto ignora erros de tipo, por isso a conferência é separada
+      - name: Conferir os tipos
+        run: npx tsc --noEmit
