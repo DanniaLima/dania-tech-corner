@@ -151,7 +151,7 @@ export function MatrixBackground({
     <canvas
       ref={canvasRef}
       // AQUI ESTÁ A MÁGICA: A máscara faz o efeito sumir na direita (onde está o gráfico)
-      className="absolute inset-0 w-full h-full pointer-events-none mix-blend-screen [mask-image:linear-gradient(to_right,black_20%,transparent_60%)]"
+      className="absolute inset-0 w-full h-full pointer-events-none mix-blend-screen mask-[linear-gradient(to_right,black_20%,transparent_60%)]"
       aria-hidden="true"
     />
   );

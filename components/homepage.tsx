@@ -240,7 +240,7 @@ function Typewriter() {
             >
               {line}
               {isLastLine && (
-                <span className="inline-block w-[4px] h-[1em] bg-[#4f7cff] ml-1 animate-pulse align-middle" />
+                <span className="inline-block w-1 h-[1em] bg-[#4f7cff] ml-1 animate-pulse align-middle" />
               )}
             </span>
           );
