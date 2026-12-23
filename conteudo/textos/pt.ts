@@ -31,6 +31,7 @@ export const pt = {
     abrirMenu: "Abrir menu",
     fecharMenu: "Fechar menu",
     navegacao: "Navegação principal",
+    pular: "Pular para o conteúdo",
     idioma: "Idioma",
     tema: "Tema",
     light: "Claro",

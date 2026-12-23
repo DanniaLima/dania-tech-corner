@@ -133,7 +133,7 @@ function IdiomaControl({
         ref={button}
         type="button"
         className="header-button idioma-button"
-        aria-label={`${t.idioma}: ${atual.nome} (${atual.sigla})`}
+        aria-label={`${t.idioma}: ${atual.nome}, ${atual.sigla}`}
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
@@ -257,6 +257,9 @@ export function SiteHeader({
           setAberto(null);
       }}
     >
+      <a className="pular-menu" href={home ? "#home" : "#conteudo"}>
+        {t.pular}
+      </a>
       <div className="nav-shell">
         <Brand idioma={idioma} home={home} />
 

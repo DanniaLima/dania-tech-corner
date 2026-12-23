@@ -30,7 +30,7 @@ export function FichaPagina({
         home={false}
         secao={secao}
       />
-      <main>{children}</main>
+      <main id="conteudo">{children}</main>
       <SiteFooter idioma={idioma} home={false} />
     </>
   );

@@ -305,6 +305,31 @@ select {
   display: none;
 }
 
+/* Só aparece para quem navega pelo teclado */
+.pular-menu {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 14px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: var(--t-apoio);
+  font-weight: 700;
+}
+.pular-menu:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.pular-menu:focus {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
 /* CONTORNO EM DEGRADÊ: do azul ao verde-menta, onde a pessoa interage */
 .nav-cta::before,
 .hero-search::before,
@@ -1917,5 +1942,85 @@ select {
   .live-dot {
     background: var(--mint);
     box-shadow: none;
+  }
+}
+
+/* CLARO: os mesmos detalhes do escuro, em tons que aparecem no fundo claro */
+:root[data-theme="light"] {
+  --card-line: rgba(37, 99, 235, 0.22);
+  .orbit-one {
+    border-color: rgba(37, 99, 235, 0.35);
+  }
+  .orbit-two {
+    border: 2px dashed rgba(5, 150, 105, 0.5);
+    opacity: 1;
+  }
+  .node-one,
+  .art-cross {
+    color: var(--accent);
+  }
+  .node-two {
+    color: #7c5ce0;
+  }
+  .node-three {
+    color: #3b82f6;
+  }
+  .node-four {
+    color: #c2620e;
+  }
+  .art-coordinate {
+    opacity: 1;
+  }
+  .status-active > span {
+    background: #059669;
+  }
+  .status-research > span {
+    background: #c2620e;
+  }
+  .catalog-count .live-dot {
+    background: var(--cyan-text);
+  }
+  .ficha-colunas .atencao {
+    color: #c2620e;
+  }
+}
+/* Com :where(), estas regras não passam por cima do efeito do mouse nos cartões */
+:where(:root[data-theme="light"]) {
+  .category-card::before,
+  .tool-card::before {
+    opacity: 0.5; /* contorno suave, que acende com o mouse */
+  }
+  .category-icon:is(.blue, .violet, .pink, .cyan, .amber) {
+    color: white;
+  }
+  .category-icon.blue {
+    background: #2563eb;
+  }
+  .category-icon.violet {
+    background: #7c3aed;
+  }
+  .category-icon.pink {
+    background: #db2777;
+  }
+  .category-icon.cyan {
+    background: #0e7490;
+  }
+  .category-icon.amber {
+    background: #c2620e;
+  }
+  .category-card:hover .category-icon,
+  .category-card:focus-visible .category-icon {
+    color: white;
+    background: var(--mint);
+  }
+}
+/* Rodapé claro: fundo e linhas como no escuro, só com os links mais fortes */
+:root[data-theme="light"] {
+  .footer-links a {
+    color: var(--foreground);
+  }
+  .footer-links a:hover,
+  .footer-links svg {
+    color: var(--accent);
   }
 }

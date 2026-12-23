@@ -25,6 +25,7 @@ export const en: Textos = {
     abrirMenu: "Open menu",
     fecharMenu: "Close menu",
     navegacao: "Main navigation",
+    pular: "Skip to content",
     idioma: "Language",
     tema: "Theme",
     light: "Light",

@@ -16,7 +16,14 @@ export function metadados({
   type?: "website" | "article";
 }): Metadata {
   const url = caminhos[idioma];
-  const images = ["/opengraph-image.png"];
+  const images = [
+    {
+      url: "/opengraph-image.png",
+      width: 1200,
+      height: 630,
+      alt: "Dannia Tech Corner",
+    },
+  ];
 
   return {
     title,
