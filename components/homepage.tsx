@@ -175,7 +175,7 @@ const tools = [
     category: "Web & Infrastructure",
     color: "netlify",
     mark: "N",
-    status: "Em pesquisa",
+    status: "Em uso",
     description: "Plataforma para construir e publicar experiências web.",
   },
 ];
